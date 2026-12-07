@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#120C0E" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="empty glass">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" id="tcolor" content="#FFFFFF"><meta name="apple-mobile-web-app-title" content="empty glass">
 <title>Empty Glass prototype</title>
 <style>
 /* Italiana (SIL Open Font License 1.1), latin subset from @fontsource/italiana 5.3.0, embedded so it never falls back */
@@ -297,6 +297,13 @@ details.small summary::-webkit-details-marker{display:none}
 details.small summary .i{color:var(--ink-3);transition:transform .2s var(--ease)}
 details.small[open] summary .i{transform:rotate(180deg)}
 details.small .list{border-top:1px solid var(--line)}
+.appear{margin:0 16px}.appear .segc{display:flex}.appear .segc button{flex:1;padding:0 4px;font-size:12.5px}
+.pk-s{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pk-s span{font-size:11px;line-height:1.2;color:var(--ink-3);text-align:center}
+.fwith{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);margin-top:4px}
+.fwith .i{color:var(--ink-3)}
+.fnote{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
+.fnote b{font-weight:600}
 .sechd{font-size:13px;color:var(--ink-2);margin:0 32px 8px;font-weight:500}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.sk::after{animation:none!important;opacity:0}}
 @media(max-width:820px){.guide{display:none}}
@@ -418,17 +425,26 @@ function seed(){
     {...X('Dry Riesling','Hermann J. Wiemer','2022','United States','New York','Riesling','White'),from:'Jordan'},
     {...X('Barbaresco Asili','Produttori del Barbaresco','2019','Italy','Piemonte','Nebbiolo'),from:'Marcus'},
     {...X('Soave Classico','Pieropan','2022','Italy','Veneto','Garganega','White')}],
-  feed:[{id:'f1',who:'Alison Savage Brooks',c:'#8A5A44',verb:'ranked',w:X('Frappato','COS','2024','Italy','Sicilia','Frappato'),score:8.9,when:'1h ago'},
+  feed:[{id:'f1',who:'Alison Savage Brooks',c:'#8A5A44',verb:'ranked',w:X('Frappato','COS','2024','Italy','Sicilia','Frappato'),score:8.9,with:['Jordan'],notes:'Chilled it slightly. Wild strawberry, pepper, so easy to drink',when:'1h ago'},
     {id:'f2',who:'Marcus Lee',c:'#4F6A8F',verb:'bookmarked',w:X('Barbaresco Asili','Produttori del Barbaresco','2019','Italy','Piemonte','Nebbiolo'),score:null,when:'3h ago'},
-    {id:'f3',who:'Priya Nair',c:'#5C7A4A',verb:'ranked',w:X('Willamette Valley Pinot Noir','Bergström','2022','United States','Oregon','Pinot Noir'),score:9.1,when:'Yesterday'},
+    {id:'f3',who:'Priya Nair',c:'#5C7A4A',verb:'ranked',w:X('Willamette Valley Pinot Noir','Bergström','2022','United States','Oregon','Pinot Noir'),score:9.1,with:['Alison','Marcus'],notes:'Dark cherry and forest floor, silky finish',when:'Yesterday'},
     {id:'f4',who:'Jordan Park',c:'#7A4A62',verb:'ranked',w:X('Sancerre','Domaine Vacheron','2023','France','Loire','Sauvignon Blanc','White'),score:8.6,when:'Yesterday'},
     {id:'f5',who:'Alison Savage Brooks',c:'#8A5A44',verb:'bookmarked',w:X("Barbera d'Alba",'Cascina Alberta','2022','Italy','Piemonte','Barbera'),score:null,when:'2 days ago'},
     {id:'f6',who:'Marcus Lee',c:'#4F6A8F',verb:'ranked',w:X('Pinot Grigio','Santa Margherita','2023','Italy','Trentino-Alto Adige','Pinot Grigio','White'),score:3.4,when:'3 days ago'}],
   liked:[]};
 }
 const KEY='empty-glass-proto-2';
+/* Appearance: 'auto' = light from 7 am to 7 pm on this phone's clock, dark otherwise; 'system' follows the iPhone setting */
+const APPEAR={auto:'Auto',system:'iPhone',light:'Light',dark:'Dark'};
+let appear='auto';try{appear=localStorage.getItem('eg-appearance')||'auto'}catch(e){}
+const darkMQ=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){const h=new Date().getHours(),mode=appear==='auto'?(h>=7&&h<19?'light':'dark'):appear==='system'?(darkMQ.matches?'dark':'light'):appear;
+  document.documentElement.dataset.theme=mode;const m=document.getElementById('tcolor');if(m)m.content=mode==='dark'?'#120C0E':'#FFFFFF'}
+applyTheme();setInterval(applyTheme,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyTheme()});
+try{darkMQ.addEventListener('change',applyTheme)}catch(e){}
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.wines))S=seed();
+{const demo={f1:[['Jordan'],'Chilled it slightly. Wild strawberry, pepper, so easy to drink'],f3:[['Alison','Marcus'],'Dark cherry and forest floor, silky finish']};for(const it of S.feed){const d=demo[it.id];if(d&&!it.notes&&!it.with){it.with=d[0];it.notes=d[1]}}}
 // earlier versions called the region Rhône
 for(const w of [...S.wines,...S.want,...S.feed.map(x=>x.w)])if(w&&w.country==='France'&&w.region==='Rhône')w.region='Côtes du Rhône';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -457,7 +473,7 @@ V.feed=()=>`<header class="band"><div class="band-row"><h1 class="wordmark">empt
   ${ui.fs?`<div class="fsbar"><label class="srch thin">${ic('search',16)}<input id="fq" value="${esc(ui.fq)}" placeholder="Wines, regions, grapes" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search wines, regions and grapes"></label><button class="lnk" data-a="fsclose">Cancel</button></div>`:''}</header>
   ${ui.fs?`<div id="fsres">${fsHTML()}</div>`:ui.boot?`<div aria-busy="true" aria-label="Loading your feed">${skFeed(4)}</div>`:S.feed.map(feedItem).join('')}${ui.boot||ui.fs?'':`<div class="empty" style="padding:32px">You're all caught up</div>`}`;
 function feedItem(it){const w=it.w,me=it.who==='You',saved=S.want.some(x=>same(x,w)),liked=S.liked.includes(it.id);
-  return `<article class="fi"><div class="fr"><span class="av" style="background:${esc(it.c)}">${esc(it.who[0])}</span><div class="ft"><p><b>${esc(first(it.who))}</b> ${esc(it.verb)} <b>${esc(w.vintage)} ${esc(w.name)}</b> by ${esc(w.producer)}</p><div class="mt">${meta(w)}</div></div>${it.score!=null?ring(it.score,it.id):''}</div>
+  return `<article class="fi"><div class="fr"><span class="av" style="background:${esc(it.c)}">${esc(it.who[0])}</span><div class="ft"><p><b>${esc(first(it.who))}</b> ${esc(it.verb)} <b>${esc(w.vintage)} ${esc(w.name)}</b> by ${esc(w.producer)}</p><div class="mt">${meta(w)}</div>${it.with&&it.with.length?`<div class="fwith">${ic('users',14)}with ${esc(it.with.join(', '))}</div>`:''}${it.notes?`<p class="fnote"><b>Notes:</b> ${esc(it.notes)}</p>`:''}</div>${it.score!=null?ring(it.score,it.id):''}</div>
   <div class="acts"><button class="ib${liked?' on':''}" data-a="like" data-id="${esc(it.id)}" aria-label="Like" aria-pressed="${liked}">${ic(liked?'heartF':'heart')}</button><button class="ib" data-a="toast" data-v="Comments are coming soon" aria-label="Comment">${ic('comment')}</button><button class="ib" data-a="toast" data-v="Sending is coming soon" aria-label="Send">${ic('send')}</button><span class="sp"></span>${me?'':`<button class="ib" data-a="addfrom" data-id="${esc(it.id)}" aria-label="I've had this, rank it">${ic('plusc',24)}</button><button class="ib${saved?' on':''}" data-a="save" data-id="${esc(it.id)}" aria-label="Want to try" aria-pressed="${saved}">${ic(saved?'bookmarkF':'bookmark',24)}</button>`}</div><div class="when">${esc(it.when)}</div></article>`}
 
 const LT={tasted:'Tasted',want:'Want to Try',recs:'Recs',maps:'Maps'};
@@ -514,6 +530,7 @@ V.profile=()=>{const cs=cstats(),gs=gstats().slice(0,3),rs=allRegions().filter(x
   <div class="stats"><div><b class="num">26</b><small>Followers</small></div><div><b class="num">27</b><small>Following</small></div><div><b class="num">${S.wines.length}</b><small>Tasted</small></div><div><b class="num">${cs.length}</b><small>Countries</small></div></div></header>
   <div style="height:16px"></div><div class="inset">${[['check','Tasted',S.wines.length,'tasted'],['bookmark','Want to Try',S.want.length,'want'],['map','Maps','','maps']].map(([i,l,n,t])=>`<button class="row" data-a="lt" data-v="${t}" data-go="1">${ic(i,22)}<div class="rt nm" style="font-weight:400">${l}</div><span class="count num">${n}</span>${ic('chevR',16,2)}</button>`).join('')}</div>
   ${top(cs.slice(0,3),'Countries you score highest')}${top(gs,'Grapes you score highest')}${top(rs,'Regions you score highest')}
+  <h2 class="sec-h">Appearance</h2><div class="appear"><div class="segc" role="group" aria-label="Appearance">${Object.entries(APPEAR).map(([k,l])=>`<button class="${appear===k?'on':''}" aria-pressed="${appear===k}" data-a="appear" data-v="${k}">${l}</button>`).join('')}</div><p class="ffoot" style="margin:8px 4px 0">${appear==='auto'?'Light from 7 am to 7 pm, dark the rest of the time':appear==='system'?'Follows your iPhone’s Light or Dark setting':'Always '+APPEAR[appear].toLowerCase()}</p></div>
   <div style="padding:24px 16px 32px"><button class="lnk" data-a="reset">Reset demo data</button></div>`};
 
 /* ---------- add + rank flow (sheet, then Beli-style card stack) ---------- */
@@ -532,11 +549,11 @@ function formHTML(){const d=ui.draft;const fld=(n,l,v,ph,at='')=>`<div class="fl
   ${fld('grape','Grape',d.grape,'Nebbiolo','list="grapes"')}</div>
   <datalist id="grapes">${GRAPES.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
   <div class="stylesel"><div class="segc" role="group" aria-label="Style">${['Red','White','Rosé','Sparkling','Orange'].map(s=>`<button type="button" class="${d.style===s?'on':''}" aria-pressed="${d.style===s}" data-a="style" data-v="${s}">${s}</button>`).join('')}</div></div>
-  <p class="ffoot">It's compared with your other wines from the same country, then with the same grape</p>
+  <p class="ffoot">It's compared with your other wines of the same colour, first from the same country, then the same grape</p>
   <p class="ferr" id="err" role="alert"></p></form></div></div></div>`}
 function topCards(sel){const d=ui.draft;return `<div class="oc"><div class="oh"><div><h2>${esc(d.name)}</h2><p>${esc(d.producer)} · ${esc(d.vintage)} · ${esc(d.region)}, ${esc(d.country)}</p></div><button class="ib" data-a="cancel" aria-label="Close">${ic('x',24,2)}</button></div></div>
   <div class="oc ol"><span>Add to</span><div class="segc" role="group" aria-label="Add to list"><button class="on" aria-pressed="true" ${sel?'disabled':''}>Tasted</button><button aria-pressed="false" ${sel?'disabled':'data-a="towant"'}>Want to Try</button></div></div>
-  <div class="oc"><h3>How was it?</h3><div class="rxr">${RX.map(([k,l,s,p])=>`<button class="rxo${sel===k?' on':''}" ${sel?'disabled':`data-a="react" data-v="${k}"`} style="--p:${rgb(p)};--s:${rgb(s)}" aria-pressed="${sel===k}"><span class="d">${sel===k?ic('tick',30,2.4):''}</span>${l}</button>`).join('')}</div></div>`}
+  <div class="oc"><h3>How was it?</h3><div class="rxr">${RX.map(([k,l,s,p])=>`<button class="rxo${sel===k?' on':''}" data-a="react" data-v="${k}" style="--p:${rgb(p)};--s:${rgb(s)}" aria-pressed="${sel===k}"><span class="d">${sel===k?ic('tick',30,2.4):''}</span>${l}</button>`).join('')}</div></div>`}
 const FRIENDS=['Alison','Marcus','Priya','Jordan'],DATES=['Today','Yesterday','2 days ago'];
 function detailsCard(){const t=ui.det;const chips=(a,list,sel,multi)=>list.map((x,i)=>`<button class="dchip${(multi?sel.includes(x):sel===i)?' on':''}" aria-pressed="${multi?sel.includes(x):sel===i}" data-a="${a}" data-v="${multi?esc(x):i}">${esc(x)}</button>`).join('');
   return `<div class="oc" style="padding-top:4px;padding-bottom:12px">
@@ -553,7 +570,7 @@ function resultCard(){const {w,before,cmp}=ui.res,cw=S.wines.filter(x=>x.country
   return `<div class="oc res"><div style="align-self:flex-end;margin:-8px -12px -24px 0"><button class="ib" data-a="done" aria-label="Close">${ic('x',24,2)}</button></div>${ring(w.score,w.id,132,'lg')}<h2>${esc(w.name)}</h2><p class="hint">${esc(w.producer)} · ${esc(w.vintage)} · ${meta(w)}</p>
   <div class="facts"><div><b>#${rank}</b><small>of ${S.wines.length} tasted</small></div><div><b>#${inC}</b><small>in ${esc(w.country)}</small></div><div><b style="color:${col(cavg)}">${f1(cavg)}</b><small>${esc(w.country)} average${cprev!=null?` (was ${f1(cprev)})`:''}</small></div></div>
   ${unl?`<div class="unl"><span>${esc(w.region)} is unlocked on your ${esc(w.country)} map</span><button class="btn sm" data-a="seeregion">See it</button></div>`:''}
-  <p class="hint">${cmp?`Placed after ${cmp} head-to-head${cmp===1?'':'s'}`:`Nothing to compare it with yet, so the score comes from your reaction`}</p>
+  <p class="hint">${cmp?`Placed after ${cmp} head-to-head${cmp===1?'':'s'}`:`No other ${({Red:'reds',White:'whites',Orange:'orange wines','Rosé':'rosés',Sparkling:'sparkling wines'})[w.style]||'wines'} in this range yet, so the score comes from your reaction`}</p>
   <button class="btn" data-a="done" style="margin-top:8px">Done</button><button class="lnk" data-a="again">Add another</button></div>`}
 function layer(){const L=$('#layer'),f=ui.flow;if(!f){L.classList.remove('on');setTimeout(()=>{if(!ui.flow)L.innerHTML=''},300);return}
   if(f==='form'){L.innerHTML=formHTML();lwPaint();requestAnimationFrame(()=>L.classList.add('on'));return}
@@ -573,8 +590,12 @@ const tasteDist=(a,b)=>{const k=SM.k;if(!k)return (a.style===b.style?0:4)+(a.cou
 const MAXCMP=4;
 function startRank(reaction){const band=reaction,d=ui.draft,list=S.order[band].map(id=>S.wines.find(w=>w.id===id)).filter(Boolean);
   R={d,band,list,a:0,b:list.length,used:{country:0,grape:0,taste:0},n:0,seen:new Set(),hist:[],est:Math.min(MAXCMP,Math.ceil(Math.log2(list.length+1)))};next()}
+// colour families: a red is only ever compared with reds; rosé and sparkling may meet whites when nothing closer is left
+const CG=s=>({Red:'R',White:'W',Orange:'W','Rosé':'P',Sparkling:'S'})[s]||'R';
+const kin=(a,b)=>{const x=CG(a.style),y=CG(b.style);if(x===y)return 0;return (x!=='R'&&y!=='R'&&(x==='W'||y==='W'))?1:2};
 function pick(){if(R.n>=MAXCMP||R.a>=R.b)return null;const d=R.d,mid=(R.a+R.b-1)/2;
-  const win=[];for(let i=R.a;i<R.b;i++){const w=R.list[i];if(!R.seen.has(w.id))win.push([w,i])}if(!win.length)return null;
+  const all=[];for(let i=R.a;i<R.b;i++){const w=R.list[i];if(!R.seen.has(w.id))all.push([w,i])}
+  let win=all.filter(([w])=>kin(d,w)===0);if(!win.length)win=all.filter(([w])=>kin(d,w)===1);if(!win.length)return null;
   const best=(arr,f)=>arr.sort((x,y)=>f(x)-f(y))[0];
   if(R.used.country<2){const c=win.filter(([w])=>w.country===d.country);if(c.length)return {kind:'country',...pk(best(c,([w,i])=>(w.region===d.region?0:3)+Math.abs(i-mid)))}}
   if(R.used.grape<2&&d.grape){const c=win.filter(([w])=>norm(w.grape)===norm(d.grape));if(c.length)return {kind:'grape',...pk(best(c,([w,i])=>(w.country!==d.country?0:3)+Math.abs(i-mid)))}}
@@ -594,7 +615,7 @@ function finish(){const d=R.d,t=ui.det,before=rstats(d.country)[d.region],pos=R.
   const w={id:uid(),name:d.name,producer:d.producer,vintage:d.vintage,country:d.country,region:d.region,grape:d.grape,style:d.style,notes:d.notes,with:t.with,score:0,band:R.band,sub:d.sub||'',lwin:d.lwin||null,added:t.custom?t.ts:Date.now()-t.date*DAY};
   S.wines.push(w);S.order[R.band].splice(pos,0,w.id);respace(R.band);const score=w.score;
   const wi=S.want.findIndex(x=>same(x,d));if(wi>-1)S.want.splice(wi,1);
-  if(!t.stealth)S.feed.unshift({id:'f'+Date.now(),who:'You',c:'#B90041',verb:'ranked',w:{name:w.name,producer:w.producer,vintage:w.vintage,country:w.country,region:w.region,grape:w.grape},score,when:'Just now'});
+  if(!t.stealth)S.feed.unshift({id:'f'+Date.now(),who:'You',c:'#B90041',verb:'ranked',w:{name:w.name,producer:w.producer,vintage:w.vintage,country:w.country,region:w.region,grape:w.grape},score,with:[...(t.with||[])],notes:(d.notes||'').trim(),when:'Just now'});
   save();ui.res={w,before,cmp:R.n};R=null;ui.flow='result';layer();render(true)}
 
 
@@ -770,18 +791,23 @@ function expect(k,c){const v=c.p.v,t=[];
   const aro=v.slice(6).map((x,i)=>[x,i+6]).filter(([x])=>x>=3).sort((a,b)=>b[0]-a[0]);if(aro.length)t.push(TRAIT[aro[0][1]]);
   return t.slice(0,2)}
 // ---- reading the list ----
-const HEAD={R:/^(red|reds|red wines?|rosso|rossi|tinto|tintos|rouge|rouges)$/,W:/^(white|whites|white wines?|bianco|bianchi|blanco|blancos|blanc|blancs)$/,S:/^(sparkling|sparkling wines?|bubbles|champagne|champagne (and|&) sparkling|sparkling (and|&) champagne|spumante|cava|fizz)$/,P:/^(rose|roses|rose wines?|rosado|rosato|pink)$/,D:/^(dessert|dessert wines?|sweet|sweet wines?|fortified|stickies)$/};
+const HEAD={R:/^(red|reds|red wines?|rosso|rossi|tinto|tintos|rouge|rouges)$/,W:/^(white|whites|white wines?|bianco|bianchi|blanco|blancos|blanc|blancs)$/,S:/^(sparkling|sparkling wines?|bubbles|champagne|champagne (and|&) sparkling|sparkling (and|&) champagne|spumante|cava|fizz)$/,P:/^(rose|roses|rose wines?|rosado|rosato|pink)$/,D:/^(dessert wines?|sweet wines?|fortified( wines?)?|stickies|port (and|&) sherry)$/};
+// sections and lines that are food or drinks other than wine
+const NONWINE_H=/^(signature |house |classic )?(cocktails?|beers?|draft|draught|on tap|cans?( (and|&) bottles)?|ciders?|spirits?|whisk(e)?y|bourbon|tequila|mezcal|gin|vodka|rum|amari|amaro|aperitifs?|digestifs?|zero proof|non alcoholic|mocktails?|spirit free|coffee|tea|soft drinks|food|snacks?|bar snacks|small plates|large plates|plates|shares?|to share|appetizers?|apps|starters?|antipasti|mains?|entrees?|sides?|salads?|pasta|pizza|raw bar|cheeses?|charcuterie|desserts?|sweets|brunch|lunch|dinner)$/;
+const FOOD=/\b(cheese|bread|fries|frites|olives?|oysters?|salad|burger|sandwich|chicken|pork|beef|steak|lamb|duck|fish|salmon|tuna|shrimp|prawns?|crudo|tartare|carpaccio|aioli|sauce|served with|fried|grilled|roasted|toast|crostini|bruschetta|board|chips|dip|hummus|burrata|ricotta|mozzarella|parmesan|risotto|gnocchi|tacos?|wings|soup|cake|chocolate|ice cream|gelato|sorbet|honey|jam|eggs?|mushrooms?|potato(es)?|vegetables?|greens|syrup|bitters|shaken|stirred|on the rocks|soda|tonic|juice|garnish|gin|vodka|rum|tequila|mezcal|whiske?y|bourbon|ipa|lager|pilsner|stout|ale|cider|negroni|spritz|martini|margarita|old fashioned)\b/;
+const WINE_KW=/\b(wine|vino|vin|doc|docg|aoc|aop|igt|igp|ava|riserva|reserva|crianza|brut|cuvee|grand cru|premier cru|1er cru|chateau|domaine|bodegas?|weingut|tenuta|cantina|azienda|clos|nv|blanc de|rosato|rosado|spatlese|kabinett|auslese|demi sec|champagne|cava|prosecco|cremant|franciacorta|lambrusco)\b/;
 const GLASS_H=/^(wines? )?(by the glass|by glass|glass(es)?|by the glass (and|&) carafe|pours?)$/,BOTTLE_H=/^(wines? )?(by the bottle|bottles?|bottle list|half bottles?|magnums?|large formats?)$/;
 const NUM=/(?:[$€£]\s?)?\b\d{1,4}(?:[.,]\d{2})?\b/g,YEAR=/^(19[5-9]\d|20[0-3]\d)$/;
 const money=s=>parseFloat(s.replace(/[^\d.,]/g,'').replace(',','.'));
 // Lines become {text, vintage, glass price, bottle price, section colour, country}
-function smParse(text){const out=[];let cc='',cn='',gl=false;const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
+function smParse(text){const out=[];let cc='',cn='',gl=false,nw=false;const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
   for(const raw of text.split(/\r?\n/)){let l=raw.replace(/[•·…_|]+|\.{2,}/g,' ').replace(/\s+/g,' ').trim();
     const f=fold(l).replace(/[^a-z& ]+/g,' ').replace(/\s+/g,' ').trim();
-    if(GLASS_H.test(f)){gl=true;continue}if(BOTTLE_H.test(f)){gl=false;continue}
-    let h=null;for(const k in HEAD)if(HEAD[k].test(f))h=k;if(h){cc=h;continue}
+    if(NONWINE_H.test(f)){nw=true;continue}
+    if(GLASS_H.test(f)){gl=true;nw=false;continue}if(BOTTLE_H.test(f)){gl=false;nw=false;continue}
+    let h=null;for(const k in HEAD)if(HEAD[k].test(f))h=k;if(h){cc=h;nw=false;continue}
     if(l.length<4||!/[a-z]{3}/i.test(l))continue;
-    const ct=countries.find(([x])=>x===f||f==='wines of '+x);if(ct){cn=ct[1];continue}
+    const ct=countries.find(([x])=>x===f||f==='wines of '+x);if(ct){cn=ct[1];nw=false;continue}
     if(/^(wine list|wines|carafe|coravin|list)$/.test(f))continue;
     const yrs=l.match(/\b(19[5-9]\d|20[0-3]\d)\b/g),vintage=yrs?yrs[0]:'';
     let ms=[...l.matchAll(NUM)].filter(m=>!YEAR.test(m[0]));
@@ -791,11 +817,17 @@ function smParse(text){const out=[];let cc='',cn='',gl=false;const countries=Obj
     if(ps.length>=2&&ps.at(-2)<ps.at(-1)){glass=ps.at(-2);bottle=ps.at(-1)}else if(ps.length){if(gl)glass=ps.at(-1);else bottle=ps.at(-1)}
     const name=l.replace(NUM,' ').replace(/\b(btl|bottle|glass|gl|ml|cl|oz)\b/ig,' ').replace(/\s+/g,' ').replace(/^[\s,\-–—:/]+|[\s,\-–—:/]+$/g,'').trim();
     if(name.replace(/[^a-z]/gi,'').length<4)continue;
-    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn})}
+    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn,nw})}
   return out}
 const CC_STYLE={R:'Red',W:'White',S:'Sparkling',P:'Rosé',D:'White'};
-function smCands(k,lines,matches){const out=[];
-  lines.forEach((ln,i)=>{const m=matches[i];let c;
+// Is this line a wine? Food or cocktail words, a non-wine section, or a weak database match with nothing else wine-like all say no
+function isWine(k,ln,m){const f=' '+fold(ln.raw).replace(/[^a-z0-9]+/g,' ')+' ',gs=grapesFromRules(k,ln.text,'').length+grapesInText(k,ln.text).length>0,kw=WINE_KW.test(f),yr=!!ln.vintage,strong=m&&m.ok&&m.cover>=.75;
+  if(FOOD.test(f)&&!(gs&&(kw||yr)))return false;
+  if(ln.nw&&!(gs||kw))return false;
+  if(m&&m.ok&&!gs&&!kw&&!yr&&!strong)return false;
+  return !!(gs||kw||yr||(m&&m.ok))}
+function smCands(k,lines,matches){const out=[];SM.skipped=0;
+  lines.forEach((ln,i)=>{const m=matches[i];let c;if(!isWine(k,ln,m)){SM.skipped++;return}
     if(m&&m.ok){const r=m.rec,want=CC_STYLE[ln.cc],got=(STY[r.style]||[''])[0];
       c={line:ln,name:r.name,producer:r.producer,country:r.country,region:r.region,sub:r.sub,grapes:r.grapes,style:got||want||'',lwin:r.lwin,matched:true};
       // the list's own section heading wins over a wrong-colour match (e.g. a red listed, only the white in the database)
@@ -839,7 +871,12 @@ async function ocrFile(file){SM.st='work';SM.err='';SM.picks=[];SM.msg='Opening 
     SM.msg='Reading the list';smPaint();
     const {data}=await OCR.recognize(cv);SM.text=data.text||'';await smRun(SM.text)}
   catch(e){SM.st='error';SM.err=String(e&&e.message||e);render(true)}}
-const SAMPLE=`BY THE GLASS
+const SAMPLE=`SNACKS
+Marinated olives, orange zest 7
+Burrata, grilled bread, chili honey 16
+COCKTAILS
+Negroni, gin, Campari, vermouth 15
+BY THE GLASS
 2022 Benanti Etna Bianco 15 / 58
 2021 Marcel Lapierre Morgon 18 / 76
 2019 Bodegas Muga Rioja Reserva 17 / 70
@@ -862,7 +899,7 @@ function smPaint(){const el=$('#smwork');if(el)el.querySelector('.smmsg').textCo
 const priceTxt=c=>{const p=priceOf(c);if(p==null)return '';return `$${f0(p)}`+(SM.byGlass||c.bottle==null?' a glass':'')};
 function pickCard(c,i){const saved=S.want.some(x=>same(x,c)),g=c.p.grapes[0],weak=c.r.conf==='A bit of a stretch';
   return `<article class="pick${i===0?' top':''}">
-  <div class="pk-m"><div class="rt"><h3>${esc(c.name)}</h3><p class="pv">${esc([c.producer,c.vintage].filter(Boolean).join(' · '))}</p></div>${ring(c.r.pred,(c.lwin||c.name)+'p',i===0?64:52)}</div>
+  <div class="pk-m"><div class="rt"><h3>${esc(c.name)}</h3><p class="pv">${esc([c.producer,c.vintage].filter(Boolean).join(' · '))}</p></div><div class="pk-s">${ring(c.r.pred,(c.lwin||c.name)+'p',i===0?64:52)}<span>Your likely score</span></div></div>
   <p class="pk-why">${esc(c.why[0])}</p>
   <div class="exp">${c.isNew?`<span class="tag acc">New grape</span>`:''}${g?`<span class="tag">${esc(g)}</span>`:''}${c.exp.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${weak?`<span class="tag">Long shot</span>`:''}</div>
   <div class="pk-f"><span class="pk-p num">${esc(priceTxt(c))}</span><span class="sp"></span><button class="ib${saved?' on':''}" data-a="smwant" data-i="${i}" aria-pressed="${saved}" aria-label="${saved?'Saved to':'Save to'} Want to Try">${ic(saved?'bookmarkF':'bookmark',22)}</button><button class="btn sm" data-a="smrank" data-i="${i}">Rank it</button></div></article>`}
@@ -872,7 +909,7 @@ V.somm=()=>{const n=S.wines.length,start=SM.st==='idle'||SM.st==='error';let bod
   if(SM.st==='work')body=`<div id="smwork" aria-busy="true"><p class="smmsg lwhint" style="margin:0 16px 8px">${esc(SM.msg)}</p>${[64,52].map(r=>`<div class="pick" aria-hidden="true"><div style="display:flex;gap:12px"><div class="rt" style="display:flex;flex-direction:column;gap:10px">${sk('72%',22)}${sk('48%',13)}</div>${sk(r+'px',r,'skc')}</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${sk('86%',13)}<div style="display:flex;gap:6px">${sk('72px',26)}${sk('88px',26)}${sk('64px',26)}</div></div></div>`).join('')}</div>`;
   else if(SM.st==='error')body=`<div class="rc" role="alert"><b>That didn't work</b><p>${esc(SM.err)}</p></div>`;
   else if(SM.st==='done'){const all=SM.all||[];
-    body=`<p class="smsum num">${all.length} wine${all.length===1?'':'s'} on the list · predicted from your ${n} ranking${n===1?'':'s'}</p>`
+    body=`<p class="smsum num">${all.length} wine${all.length===1?'':'s'} on the list${SM.skipped?` · ${SM.skipped} other item${SM.skipped===1?'':'s'} skipped`:''}</p>`
     +(SM.picks.length?SM.picks.map(pickCard).join(''):`<div class="empty">Nothing on this list fits these filters</div>`)
     +(all.length>SM.picks.length?`<details class="small"><summary>All ${all.length} wines<span class="sp"></span>${ic('chevD',18,2)}</summary><div class="list">${all.map(c=>`<div class="row"><div class="rt"><div class="nm" style="font-size:16px">${esc(c.name)}</div><div class="mt">${esc([c.producer,c.vintage,priceTxt(c)].filter(Boolean).join(' · '))}</div></div><span class="sn num" style="color:${col(c.r.pred)}">${f1(c.r.pred)}</span></div>`).join('')}</div></details>`:'')}
   return `<header class="band"><div class="band-row"><h1 class="lt">Sommelier</h1>${start?'':`<button class="lnk" data-a="smreset">New list</button>`}</div></header>
@@ -899,7 +936,7 @@ function placePins(){const box=$('#pins');if(!box)return;const w=box.parentEleme
 function fmenu(k){const f=ui.f,L=$('#layer');const vals=[...new Set(S.wines.filter(w=>(k==='country'||!f.country||w.country===f.country)&&(k==='region'||!f.region||w.region===f.region)&&(k==='grape'||!f.grape||w.grape===f.grape)).map(w=>w[k]))].sort();
   ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="menu" role="menu"><h4>${{country:'Country',region:'Region',grape:'Grape'}[k]}</h4><div class="list">${vals.map(v=>`<button class="row" role="menuitem" data-a="setf" data-k="${k}" data-v="${esc(v)}"><div class="rt">${esc(v)}</div><span class="count num">${S.wines.filter(w=>w[k]===v).length}</span></button>`).join('')}</div></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
 function sortMenu(){const L=$('#layer');ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="asheet" role="dialog" aria-label="Sort list by"><div class="grp"><h4>Sort list by</h4>${Object.entries(SORTS).map(([k,l])=>`<button class="${ui.sort===k?'on':''}" data-a="sort" data-v="${k}" aria-pressed="${ui.sort===k}">${l}${ui.sort===k?ic('tick',18,2.4):''}</button>`).join('')}</div><button class="cx" data-a="closemenu">Cancel</button></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
-function wineMenu(w){const L=$('#layer');ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="menu" role="dialog" aria-label="${esc(w.name)}" style="padding:16px"><div style="display:flex;gap:12px;align-items:center"><div class="rt"><div class="nm">${esc(w.name)}</div><div class="pv">${esc(w.producer)} · ${esc(w.vintage)} · ${esc(w.style||'Red')}</div><div class="mt">${meta(w)} · tasted ${fmtD(w.added)}</div></div>${ring(w.score,w.id,56)}</div>${w.notes?`<p style="margin:12px 0 0;font-size:15px">${esc(w.notes)}</p>`:''}<button class="btn quiet" data-a="rm" data-id="${esc(w.id)}" style="margin-top:16px">Remove from Tasted</button></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
+function wineMenu(w){const L=$('#layer');ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="menu" role="dialog" aria-label="${esc(w.name)}" style="padding:16px"><div style="display:flex;gap:12px;align-items:center"><div class="rt"><div class="nm">${esc(w.name)}</div><div class="pv">${esc(w.producer)} · ${esc(w.vintage)} · ${esc(w.style||'Red')}</div><div class="mt">${meta(w)} · tasted ${fmtD(w.added)}</div></div>${ring(w.score,w.id,56)}</div>${w.with&&w.with.length?`<div class="fwith" style="margin-top:12px">${ic('users',14)}with ${esc(w.with.join(', '))}</div>`:''}${w.notes?`<p class="fnote"><b>Notes:</b> ${esc(w.notes)}</p>`:''}<button class="btn quiet" data-a="rm" data-id="${esc(w.id)}" style="margin-top:16px">Remove from Tasted</button></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
 const closeLayer=()=>{ui.flow=null;layer()};
 const findFeed=id=>S.feed.find(x=>x.id===id);
 const A={
@@ -911,6 +948,7 @@ const A={
   setf:el=>{ui.f[el.dataset.k]=el.dataset.v;closeLayer();render(true)},
   clr:el=>{ui.f[el.dataset.k]='';render(true)},
   closemenu:closeLayer,
+  appear:el=>{appear=el.dataset.v;try{localStorage.setItem('eg-appearance',appear)}catch(e){}applyTheme();render(true)},
   fsopen:()=>{ui.fs=!ui.fs;if(!ui.fs)ui.fq='';render();lwStart();const n=$('#fq');if(n)n.focus()},
   fsclose:()=>{ui.fs=false;ui.fq='';render()},
   fspick:el=>{const r=LW.res[+el.dataset.i];if(!r)return;startAdd();lwPick(r)},
@@ -940,7 +978,7 @@ const A={
   back,
   cancel:()=>{R=null;closeLayer()},
   style:el=>{ui.draft.style=el.dataset.v;for(const b of el.parentElement.children){const on=b===el;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}},
-  react:el=>{ui.reaction=el.dataset.v;ui.det={with:[],date:0,stealth:false,custom:false,ts:0};ui.flow='details';layer()},
+  react:el=>{const keep=ui.flow==='details'&&ui.det;ui.reaction=el.dataset.v;if(!keep)ui.det={with:[],date:0,stealth:false,custom:false,ts:0};const n=$('#dnotes');if(n)ui.draft.notes=n.value;ui.flow='details';layer()},
   dw:el=>{const a=ui.det.with,v=el.dataset.v,i=a.indexOf(v);i>-1?a.splice(i,1):a.push(v);layer()},
   ddate:el=>{ui.det.date=+el.dataset.v;ui.det.custom=false;layer()},
   dstealth:()=>{ui.det.stealth=!ui.det.stealth;layer()},
