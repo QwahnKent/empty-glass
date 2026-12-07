@@ -6,6 +6,8 @@ A wine-ranking app prototype: rank every wine you drink against wines from the s
 
 - `index.html`: the whole app
 - `lwin-gz-b64.txt`: about 185,000 wines from the LWIN database (gzip, base64), searched when adding a wine
-- `sw.js`: keeps the app and wine list on the phone for offline use. Bump `VERSION` when anything changes.
+- `somm.json`: taste profiles for 184 grapes, climate classes and style tags (from Grape_profile.xlsx), grape synonyms and appellation rules, used by the Sommelier tab
+- `ocr/`: Tesseract.js 5.1.1 (Apache-2.0), which reads a photo of a wine list on the phone
+- `sw.js`: keeps the app, wine list and photo reader on the phone for offline use. Bump `VERSION` when anything changes.
 
 Tastings are stored on the device only.

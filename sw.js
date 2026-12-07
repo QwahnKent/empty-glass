@@ -1,7 +1,7 @@
-// empty glass: keeps the app and the wine list on the phone so it opens offline.
+// empty glass: keeps the app, the wine list and the photo reader on the phone so it opens offline.
 // Bump VERSION whenever any file changes, so phones pick up the new copy.
-const VERSION = 'eg-2026-12-06b';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lwin-gz-b64.txt'];
+const VERSION = 'eg-2026-12-07a';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lwin-gz-b64.txt', 'somm.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -16,6 +16,9 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('index.html', c)); return r; }).catch(() => caches.match('index.html')));
     return;
   }
-  // everything else (wine list, icons): cache first
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)));
+  // everything else: cache first; the photo reader's files are saved the first time they're used
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
+    if (r.ok && new URL(req.url).pathname.includes('/ocr/')) { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); }
+    return r;
+  })));
 });
