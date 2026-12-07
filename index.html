@@ -263,30 +263,40 @@ button.row:active{background:var(--cell-2)}
 .srch input{flex:1;border:0;background:none;color:var(--shell-ink);font-size:16px;min-height:36px;outline:none;padding:0}
 .srch input::placeholder{color:var(--shell-2)}
 .band .lnk{color:var(--acc-ink);font-size:16px}
-.smhero{background:var(--cell);border-radius:24px;margin:16px 12px 0;padding:24px 20px 16px;text-align:center}
-.smhero>.i{margin:0 auto;color:var(--acc-ink)}
-.smhero p{margin:8px 0 16px;font-size:15px;color:var(--ink-2)}
-.smcam{gap:8px;cursor:pointer}
-.smcam input,.smalt input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.smalt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:4px}
-.smalt .lnk{font-size:15px;cursor:pointer;display:inline-flex;align-items:center;position:relative}
-.smf{display:flex;align-items:center;gap:8px;padding:16px 12px 12px}
-.smf .segc{flex:1;display:flex}.smf .segc button{flex:1;padding:0 2px}
-.smb{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--ink-2);background:var(--cell-2);border-radius:9px;padding:0 8px;min-height:36px;white-space:nowrap}
-.smb input{width:40px;border:0;background:none;font-size:16px;color:var(--ink);outline:none;padding:0}
-.smimg{display:block;width:calc(100% - 24px);height:96px;object-fit:cover;border-radius:16px;margin:12px 12px 0}
-.pick{background:var(--cell);border-radius:24px;margin:0 12px 8px;padding:16px 20px}
-.pk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.pk-l{font-size:13px;font-weight:600;color:var(--acc-ink)}
-.pk-p{font-size:15px;font-weight:600}
+.smtools{padding:12px 16px 0}
+.smtools2{padding:8px 16px 4px}
+.smsep{flex-basis:100%;height:0}
+.smb{gap:2px;cursor:text}
+.smb input{width:3.2ch;border:0;background:none;color:inherit;font-size:16px;padding:0;outline:none;font-variant-numeric:tabular-nums}
+.smb input::placeholder{color:var(--ink-3)}
+.smhero{background:var(--cell);border-radius:24px;margin:12px 12px 0;padding:24px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.smhero>.i{color:var(--acc-ink);margin-bottom:8px}
+.smhero h2{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.smhero p{margin:0 0 16px;font-size:15px;color:var(--ink-2);text-wrap:balance}
+.smcam{gap:8px;cursor:pointer;position:relative}
+.smhero input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.smalt{display:flex;gap:8px;width:100%;margin-top:8px}.smalt .btn{flex:1;position:relative;cursor:pointer}
+.smhero .dnotes{width:100%;margin:12px 0 8px}
+.smex{display:block;margin:4px auto 0;font-size:15px}
+.smsum{font-size:13px;color:var(--ink-2);margin:12px 16px 8px}
+.pick{background:var(--cell);border-radius:24px;margin:0 12px 8px;padding:16px 20px 8px}
 .pk-m{display:flex;gap:12px;align-items:flex-start}
-.pick h3{font:400 26px/1.1 var(--display);margin:0 0 4px;text-wrap:balance}
-.pick p{margin:0;font-size:15px;color:var(--ink-2)}
-.pick p.mt{font-size:13px;color:var(--ink-3)}
-.pick .pk-c{font-size:13px;color:var(--ink-3);margin:10px 0 4px}
-.why{margin:0;padding-left:18px;font-size:15px;line-height:1.4}.why li{margin:4px 0}
+.pick h3{font:400 22px/1.15 var(--display);margin:2px 0 4px;text-wrap:balance}
+.pick.top h3{font-size:26px}
+.pick .pv{margin:0;font-size:15px;color:var(--ink-2)}
+.pk-why{margin:12px 0 0;font-size:15px;line-height:1.4}
 .exp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.pk-a{display:flex;gap:8px;margin-top:14px}.pk-a .btn{flex:1;gap:6px;padding:0 8px}
+.tag.acc{background:light-dark(rgba(185,0,65,.07),rgba(255,92,142,.12));color:var(--acc-ink)}
+.pk-f{display:flex;align-items:center;gap:4px;margin-top:12px;padding-top:4px;border-top:1px solid var(--line)}
+.pk-p{font-size:15px;font-weight:600}
+.pk-f .sp{flex:1}
+.pk-f .ib{color:var(--ink-2)}.pk-f .ib.on{color:var(--acc-ink)}
+details.small{margin:16px 12px 0;background:var(--cell);border-radius:16px;overflow:hidden}
+details.small summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;font-size:15px;font-weight:500;cursor:pointer;list-style:none}
+details.small summary::-webkit-details-marker{display:none}
+details.small summary .i{color:var(--ink-3);transition:transform .2s var(--ease)}
+details.small[open] summary .i{transform:rotate(180deg)}
+details.small .list{border-top:1px solid var(--line)}
 .sechd{font-size:13px;color:var(--ink-2);margin:0 32px 8px;font-weight:500}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.sk::after{animation:none!important;opacity:0}}
 @media(max-width:820px){.guide{display:none}}
@@ -535,7 +545,7 @@ function detailsCard(){const t=ui.det;const chips=(a,list,sel,multi)=>list.map((
   <div class="drow"><div class="dh">${ic('cal',24)}Date tasted</div><div class="dchips">${chips('ddate',DATES,t.custom?-1:t.date,false)}<label class="dchip dcal${t.custom?' on':''}">${ic('cal',16,2)}${t.custom?esc(fmtL(t.ts)):'Pick a date'}<input type="date" id="dpick" max="${ymd(Date.now())}" min="1950-01-01" value="${t.custom?ymd(t.ts):''}" aria-label="Pick the date you tasted it"></label></div></div>
   <div class="drow" style="border-bottom:0"><div class="dh">${ic('lock',24)}<span>Stealth mode<br><span style="font-size:13px;color:var(--ink-2)">Keep this ranking out of friends' feeds</span></span><button class="sw${t.stealth?' on':''}" data-a="dstealth" role="switch" aria-checked="${t.stealth}" aria-label="Stealth mode"></button></div></div>
   <button class="btn" data-a="next" style="margin-top:8px">Next</button></div>`}
-function compareCard(){const o=R.cur,st=R.stages[R.si],d=R.d;const lab=st.k==='country'?`Same country · ${d.country}`:`Same grape · ${d.grape}`;
+function compareCard(){const o=R.cur,d=R.d;const lab=R.kind==='country'?`Same country · ${d.country}`:R.kind==='grape'?`Same grape · ${d.grape}`:`Closest in style`;
   return `<div class="oc"><h3>Which do you prefer?</h3><span class="ctag num">${esc(lab)} · ${R.n+1} of ${Math.max(R.est,R.n+1)}</span>
   <div class="pair"><button class="bx" data-a="pick" data-v="new"><b>${esc(d.name)}</b><span>${esc(d.producer)} · ${esc(d.vintage)}</span></button><button class="bx" data-a="pick" data-v="old"><b>${esc(o.name)}</b><span>${esc(o.producer)} · ${esc(o.vintage)}<br>${esc(o.region)} · <span class="sn" style="color:${col(o.score)}">${f1(o.score)}</span></span></button><span class="orb">OR</span></div>
   <div class="cact"><button data-a="undo">${ic('undo',20)}Undo</button><button class="tt" data-a="pick" data-v="tie">Too tough</button><button data-a="pick" data-v="skip">Skip${ic('redo',20)}</button></div></div>`}
@@ -551,28 +561,39 @@ function layer(){const L=$('#layer'),f=ui.flow;if(!f){L.classList.remove('on');s
   const stack=f==='react'?topCards(null):f==='details'?topCards(ui.reaction)+detailsCard():f==='compare'?topCards(ui.reaction)+compareCard():resultCard();
   L.innerHTML=`<div class="scrim"></div><div class="stack" role="dialog" aria-modal="true" aria-label="Rank this wine">${stack}</div>`;L.classList.add('on');
 }
-function startRank(reaction){const B={love:[6.7,10],fine:[3.4,6.7],nope:[0,3.3]}[reaction],d=ui.draft,o=S.wines;
-  const cp=o.filter(w=>w.country===d.country),gp=o.filter(w=>norm(w.grape)===norm(d.grape));
-  const r=Math.min(2,cp.length),ov=gp.filter(w=>cp.includes(w)).length;
-  R={d,B,lo:B[0],hi:B[1],stages:[{k:'country',pool:cp,max:2,used:0},{k:'grape',pool:gp,max:2,used:0}],si:0,seen:new Set(),n:0,hist:[]};
-  R.est=r+Math.min(2,Math.max(0,gp.length-Math.min(ov,r)));next()}
-function pick(){while(R.si<R.stages.length){const st=R.stages[R.si];if(st.used<st.max){const c=st.pool.filter(w=>!R.seen.has(w.id));
-  if(c.length){const mid=(R.lo+R.hi)/2,d=R.d;
-    // closest match first: same region inside the country stage, another country inside the grape stage; then wines inside the current range, nearest its middle
-    const pri=w=>(st.k==='country'?(w.region===d.region?0:2):(w.country!==d.country?0:2))+(w.score>=R.lo&&w.score<=R.hi?0:1);
-    c.sort((a,b)=>pri(a)-pri(b)||Math.abs(a.score-mid)-Math.abs(b.score-mid));return c[0]}}R.si++}return null}
-function next(){R.cur=pick();if(R.cur){ui.flow='compare';layer()}else finish()}
-function snap(){R.hist.push({lo:R.lo,hi:R.hi,si:R.si,n:R.n,est:R.est,cur:R.cur,used:R.stages.map(s=>s.used),seen:[...R.seen]})}
-function undo(){const h=R&&R.hist.pop();if(!h){R=null;ui.flow='details';return layer()}Object.assign(R,{lo:h.lo,hi:h.hi,si:h.si,n:h.n,est:h.est,cur:h.cur,seen:new Set(h.seen)});R.stages.forEach((s,i)=>s.used=h.used[i]);ui.flow='compare';layer()}
-function answer(v){const o=R.cur,st=R.stages[R.si];snap();R.seen.add(o.id);
+const BANDS={love:[6.7,10],fine:[3.4,6.7],nope:[0,3.3]};
+// One ordered list per reaction range (best first). Scores are worked out from position, so they stay comparable everywhere.
+function respace(b){const [lo,hi]=BANDS[b],ids=S.order[b].filter(id=>S.wines.some(w=>w.id===id)),n=ids.length;S.order[b]=ids;
+  ids.forEach((id,i)=>{const w=S.wines.find(x=>x.id===id);w.band=b;w.score=Math.round((lo+(hi-lo)*(n-i)/(n+1))*10)/10})}
+function ensureOrder(){if(S.order&&S.order.love)return;S.order={love:[],fine:[],nope:[]};
+  [...S.wines].sort((a,b)=>b.score-a.score).forEach(w=>S.order[w.score>=6.7?'love':w.score>=3.4?'fine':'nope'].push(w.id));
+  for(const b in BANDS)respace(b)}
+const tasteDist=(a,b)=>{const k=SM.k;if(!k)return (a.style===b.style?0:4)+(a.country===b.country?0:1);
+  const pa=profile(k,{...a,grapes:a.grape}).v,pb=profile(k,{...b,grapes:b.grape}).v;let d2=0;for(let d=0;d<DIM_N;d++){const z=(pa[d]-pb[d])/k.sd[d];d2+=(d<STRUCT?1:.5)*z*z}return d2};
+const MAXCMP=4;
+function startRank(reaction){const band=reaction,d=ui.draft,list=S.order[band].map(id=>S.wines.find(w=>w.id===id)).filter(Boolean);
+  R={d,band,list,a:0,b:list.length,used:{country:0,grape:0,taste:0},n:0,seen:new Set(),hist:[],est:Math.min(MAXCMP,Math.ceil(Math.log2(list.length+1)))};next()}
+function pick(){if(R.n>=MAXCMP||R.a>=R.b)return null;const d=R.d,mid=(R.a+R.b-1)/2;
+  const win=[];for(let i=R.a;i<R.b;i++){const w=R.list[i];if(!R.seen.has(w.id))win.push([w,i])}if(!win.length)return null;
+  const best=(arr,f)=>arr.sort((x,y)=>f(x)-f(y))[0];
+  if(R.used.country<2){const c=win.filter(([w])=>w.country===d.country);if(c.length)return {kind:'country',...pk(best(c,([w,i])=>(w.region===d.region?0:3)+Math.abs(i-mid)))}}
+  if(R.used.grape<2&&d.grape){const c=win.filter(([w])=>norm(w.grape)===norm(d.grape));if(c.length)return {kind:'grape',...pk(best(c,([w,i])=>(w.country!==d.country?0:3)+Math.abs(i-mid)))}}
+  // no like-for-like wine left where it could land: the closest in taste, kept near the middle so each answer still halves the options
+  return {kind:'taste',...pk(best(win,([w,i])=>tasteDist(d,w)+.6*Math.abs(i-mid)))}}
+const pk=([w,i])=>({w,i});
+function next(){const p=pick();if(p){R.cur=p.w;R.ci=p.i;R.kind=p.kind;ui.flow='compare';layer()}else finish()}
+function snap(){R.hist.push({a:R.a,b:R.b,n:R.n,est:R.est,cur:R.cur,ci:R.ci,kind:R.kind,used:{...R.used},seen:[...R.seen]})}
+function undo(){const h=R&&R.hist.pop();if(!h){R=null;ui.flow='details';return layer()}Object.assign(R,{a:h.a,b:h.b,n:h.n,est:h.est,cur:h.cur,ci:h.ci,kind:h.kind,used:h.used,seen:new Set(h.seen)});ui.flow='compare';layer()}
+function answer(v){const i=R.ci;snap();R.seen.add(R.cur.id);
   if(v==='skip'){R.est=Math.max(R.n,R.est-1);return next()}
-  st.used++;R.n++;
-  if(v==='tie'){R.lo=R.hi=o.score;return finish()}
-  if(v==='new'){R.lo=Math.max(R.lo,o.score);if(R.hi<=R.lo)R.hi=Math.min(10,R.lo+.4)}else{R.hi=Math.min(R.hi,o.score);if(R.lo>=R.hi)R.lo=Math.max(0,R.hi-.4)}
+  R.used[R.kind]++;R.n++;
+  if(v==='tie'){R.a=R.b=i+1;return finish()}
+  if(v==='new')R.b=i;else R.a=i+1;
   next()}
-function finish(){const d=R.d,t=ui.det,score=Math.round(Math.min(10,Math.max(0,(R.lo+R.hi)/2))*10)/10,before=rstats(d.country)[d.region];
-  const w={id:uid(),name:d.name,producer:d.producer,vintage:d.vintage,country:d.country,region:d.region,grape:d.grape,style:d.style,notes:d.notes,with:t.with,score,sub:d.sub||'',lwin:d.lwin||null,added:t.custom?t.ts:Date.now()-t.date*DAY};
-  S.wines.push(w);const wi=S.want.findIndex(x=>same(x,d));if(wi>-1)S.want.splice(wi,1);
+function finish(){const d=R.d,t=ui.det,before=rstats(d.country)[d.region],pos=R.a>=R.b?R.a:Math.floor((R.a+R.b)/2);
+  const w={id:uid(),name:d.name,producer:d.producer,vintage:d.vintage,country:d.country,region:d.region,grape:d.grape,style:d.style,notes:d.notes,with:t.with,score:0,band:R.band,sub:d.sub||'',lwin:d.lwin||null,added:t.custom?t.ts:Date.now()-t.date*DAY};
+  S.wines.push(w);S.order[R.band].splice(pos,0,w.id);respace(R.band);const score=w.score;
+  const wi=S.want.findIndex(x=>same(x,d));if(wi>-1)S.want.splice(wi,1);
   if(!t.stealth)S.feed.unshift({id:'f'+Date.now(),who:'You',c:'#B90041',verb:'ranked',w:{name:w.name,producer:w.producer,vintage:w.vintage,country:w.country,region:w.region,grape:w.grape},score,when:'Just now'});
   save();ui.res={w,before,cmp:R.n};R=null;ui.flow='result';layer();render(true)}
 
@@ -729,36 +750,48 @@ function predict(k,M,c){const q=c.p.v,x=q.map((v,d)=>(v-M.pbar[d])/k.sd[d]);
   const conf=(sw>1.5||gw.length>=2)?'Strong match':sw>.5||gw.length?'Good match':'A bit of a stretch';
   return {pred,conf,near,contrib,x,gw,rw,sw}}
 const TRAIT=['acidity','tannin','body','alcohol','sweetness','oak','red fruit','black fruit','citrus','orchard fruit','stone and tropical fruit','floral character','herbal character','earthy, mineral character','spice'];
+// One short reason per pick: the strongest evidence wins
 function reasons(k,M,c,r){const out=[],g0=c.p.grapes[0];
-  if(r.gw.length){const a=avg(r.gw.map(t=>t.w));out.push(`You've ranked ${r.gw.length} ${g0} wine${r.gw.length>1?'s':''}, averaging ${f1(a)}`)}
-  if(r.near&&r.near.s>.2&&r.near.w.score>=M.mu)out.push(`Close in style to ${r.near.w.name} by ${r.near.w.producer}, which you gave ${f1(r.near.w.score)}`);
+  if(r.gw.length){const a=avg(r.gw.map(t=>t.w));if(a>=M.mu-.2)out.push(`You average ${f1(a)} on ${g0}`+(r.gw.length>1?` across ${r.gw.length} wines`:''))}
+  if(r.near&&r.near.s>.2&&r.near.w.score>=M.mu)out.push(`Close in style to ${r.near.w.name}, your ${f1(r.near.w.score)}`);
   const top=r.contrib.map((v,d)=>[v,d]).filter(([v,d])=>v>.08&&Math.abs(r.x[d])>.4).sort((a,b)=>b[0]-a[0]).slice(0,2);
-  if(top.length&&M.n>=3)out.push(`It has ${top.map(([v,d])=>(r.x[d]>0?'more ':'less ')+TRAIT[d]).join(' and ')} than your average wine, and your scores rise with that`);
-  if(r.rw.length&&avg(r.rw.map(t=>t.w))>=M.mu&&out.length<3)out.push(`Your ${c.region} wines average ${f1(avg(r.rw.map(t=>t.w)))}`);
-  if(!out.length)out.push(M.n?`New ground for you. Its style sits nearest your higher-scored wines`:`Rank a few wines and these picks become personal`);
-  return out.slice(0,3)}
+  if(top.length&&M.n>=3)out.push(`You score wines with ${top.map(([v,d])=>(r.x[d]>0?'more ':'less ')+TRAIT[d]).join(' and ')} higher`);
+  if(r.rw.length&&avg(r.rw.map(t=>t.w))>=M.mu)out.push(`Your ${c.region} wines average ${f1(avg(r.rw.map(t=>t.w)))}`);
+  if(c.isNew)out.unshift(`A grape you haven't ranked, in a style you rate highly`);
+  if(!out.length)out.push(M.n?`Its style sits nearest your higher-scored wines`:`Rank a few wines to make this personal`);
+  return out}
+// Three tags: the grape, then the two clearest traits
 function expect(k,c){const v=c.p.v,t=[];
   if(v[4]>=4)t.push('sweet');else if(v[4]>=2)t.push('off-dry');
-  if(v[0]>=4)t.push('high acidity');else if(v[0]<=2)t.push('soft acidity');
-  if(c.style!=='White'&&c.style!=='Sparkling'){if(v[1]>=4)t.push('firm tannin');else if(v[1]<=2&&v[1]>0)t.push('silky tannin')}
-  t.push(v[2]>=4?'full-bodied':v[2]<=2?'light-bodied':'medium-bodied');if(v[5]>=3)t.push('oaky');
-  v.slice(6).map((x,i)=>[x,i+6]).filter(([x])=>x>=3).sort((a,b)=>b[0]-a[0]).slice(0,2).forEach(([,d])=>t.push(TRAIT[d]));
-  return t}
+  if(v[0]>=4)t.push('high acidity');else if(v[0]<=2)t.push('soft');
+  if(c.style!=='White'&&c.style!=='Sparkling'&&v[1]>=4)t.push('firm tannin');
+  if(v[2]>=4)t.push('full-bodied');else if(v[2]<=2)t.push('light');
+  if(v[5]>=3)t.push('oaky');
+  const aro=v.slice(6).map((x,i)=>[x,i+6]).filter(([x])=>x>=3).sort((a,b)=>b[0]-a[0]);if(aro.length)t.push(TRAIT[aro[0][1]]);
+  return t.slice(0,2)}
 // ---- reading the list ----
 const HEAD={R:/^(red|reds|red wines?|rosso|rossi|tinto|tintos|rouge|rouges)$/,W:/^(white|whites|white wines?|bianco|bianchi|blanco|blancos|blanc|blancs)$/,S:/^(sparkling|sparkling wines?|bubbles|champagne|champagne (and|&) sparkling|sparkling (and|&) champagne|spumante|cava|fizz)$/,P:/^(rose|roses|rose wines?|rosado|rosato|pink)$/,D:/^(dessert|dessert wines?|sweet|sweet wines?|fortified|stickies)$/};
-function smParse(text){const out=[];let cc='',cn='';const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
+const GLASS_H=/^(wines? )?(by the glass|by glass|glass(es)?|by the glass (and|&) carafe|pours?)$/,BOTTLE_H=/^(wines? )?(by the bottle|bottles?|bottle list|half bottles?|magnums?|large formats?)$/;
+const NUM=/(?:[$€£]\s?)?\b\d{1,4}(?:[.,]\d{2})?\b/g,YEAR=/^(19[5-9]\d|20[0-3]\d)$/;
+const money=s=>parseFloat(s.replace(/[^\d.,]/g,'').replace(',','.'));
+// Lines become {text, vintage, glass price, bottle price, section colour, country}
+function smParse(text){const out=[];let cc='',cn='',gl=false;const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
   for(const raw of text.split(/\r?\n/)){let l=raw.replace(/[•·…_|]+|\.{2,}/g,' ').replace(/\s+/g,' ').trim();
     const f=fold(l).replace(/[^a-z& ]+/g,' ').replace(/\s+/g,' ').trim();
+    if(GLASS_H.test(f)){gl=true;continue}if(BOTTLE_H.test(f)){gl=false;continue}
     let h=null;for(const k in HEAD)if(HEAD[k].test(f))h=k;if(h){cc=h;continue}
     if(l.length<4||!/[a-z]{3}/i.test(l))continue;
     const ct=countries.find(([x])=>x===f||f==='wines of '+x);if(ct){cn=ct[1];continue}
-    if(/^(by the glass|bottles?|half bottles?|magnums?|wine list|wines|carafe|glass|coravin)$/.test(f))continue;
+    if(/^(wine list|wines|carafe|coravin|list)$/.test(f))continue;
     const yrs=l.match(/\b(19[5-9]\d|20[0-3]\d)\b/g),vintage=yrs?yrs[0]:'';
-    const nums=[...l.matchAll(/(?:[$€£]\s?)?\b\d{1,4}(?:[.,]\d{2})?\b/g)].map(m=>m[0]).filter(x=>!/^(19[5-9]\d|20[0-3]\d)$/.test(x));
-    const pr=nums.length?parseFloat(nums[nums.length-1].replace(/[^\d.,]/g,'').replace(',','.')):null;
-    const name=l.replace(/(?:[$€£]\s?)?\b\d{1,4}(?:[.,]\d{2})?\b/g,' ').replace(/\b(btl|bottle|glass|gl|ml|cl)\b/ig,' ').replace(/\s+/g,' ').replace(/^[\s,\-–—:]+|[\s,\-–—:/]+$/g,'').trim();
+    let ms=[...l.matchAll(NUM)].filter(m=>!YEAR.test(m[0]));
+    if(ms.length>1&&ms[0].index===0)ms=ms.slice(1); // a bin number at the start of the line
+    const ps=ms.map(m=>money(m[0])).filter(p=>p>=4&&p<10000);
+    let glass=null,bottle=null;
+    if(ps.length>=2&&ps.at(-2)<ps.at(-1)){glass=ps.at(-2);bottle=ps.at(-1)}else if(ps.length){if(gl)glass=ps.at(-1);else bottle=ps.at(-1)}
+    const name=l.replace(NUM,' ').replace(/\b(btl|bottle|glass|gl|ml|cl|oz)\b/ig,' ').replace(/\s+/g,' ').replace(/^[\s,\-–—:/]+|[\s,\-–—:/]+$/g,'').trim();
     if(name.replace(/[^a-z]/gi,'').length<4)continue;
-    out.push({raw:l,text:name,vintage,price:pr&&pr>=4&&pr<10000?pr:null,cc,cn})}
+    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn})}
   return out}
 const CC_STYLE={R:'Red',W:'White',S:'Sparkling',P:'Rosé',D:'White'};
 function smCands(k,lines,matches){const out=[];
@@ -769,11 +802,13 @@ function smCands(k,lines,matches){const out=[];
       if(want&&got&&want!==got&&ln.cc!=='D'){c.name=ln.text;c.style=want;c.grapes='';c.sub='';c.lwin=null;c.matched=false}}
     else{const gs=grapesFromRules(k,ln.text,'').concat(grapesInText(k,ln.text));if(!gs.length)return;
       c={line:ln,name:ln.text,producer:'',country:ln.cn||'',region:'',sub:'',grapes:[...new Set(gs)].join(';'),style:CC_STYLE[ln.cc]||(k.grapes[grapeOf(k,gs[0])]?.c==='White'?'White':'Red'),matched:false}}
-    c.vintage=ln.vintage;c.price=ln.price;c.p=profile(k,c);if(ln.cc==='D')c.p.v[4]=Math.max(c.p.v[4],4);out.push(c)});
+    c.vintage=ln.vintage;c.glass=ln.glass;c.bottle=ln.bottle;c.p=profile(k,c);if(ln.cc==='D')c.p.v[4]=Math.max(c.p.v[4],4);out.push(c)});
   return out}
-function smChoose(k){const M=tasteModel(k);let cs=SM.cands.filter(c=>SM.filter==='any'||c.style===SM.filter);const b=parseFloat(SM.budget);if(b>0)cs=cs.filter(c=>c.price==null||c.price<=b);
-  const seen=new Set();cs=cs.filter(c=>{const key=c.lwin||fold(c.name+c.producer);if(seen.has(key))return false;seen.add(key);return true});
-  for(const c of cs){c.r=predict(k,M,c)}cs.sort((a,b)=>b.r.pred-a.r.pred);
+const priceOf=c=>SM.byGlass?c.glass:(c.bottle??c.glass);
+function smChoose(k){const M=tasteModel(k);let cs=SM.cands.filter(c=>(SM.filter==='any'||c.style===SM.filter)&&(!SM.byGlass||c.glass!=null));
+  const b=parseFloat(SM.budget);if(b>0)cs=cs.filter(c=>priceOf(c)==null||priceOf(c)<=b);
+  const seen=new Set();cs=cs.filter(c=>{const key=(c.lwin||fold(c.name+c.producer))+(SM.byGlass?'g':'');if(seen.has(key))return false;seen.add(key);return true});
+  for(const c of cs){c.r=predict(k,M,c);c.isNew=false}cs.sort((a,b)=>b.r.pred-a.r.pred);
   const picks=cs.slice(0,2);const tried=new Set(M.ws.map(t=>t.p.grapes[0]));
   const nw=cs.find(c=>!picks.includes(c)&&c.p.grapes[0]&&!tried.has(c.p.grapes[0])&&c.r.pred>=M.mu-.3);
   if(nw){nw.isNew=true;picks.push(nw)}else if(cs[2])picks.push(cs[2]);
@@ -804,51 +839,50 @@ async function ocrFile(file){SM.st='work';SM.err='';SM.picks=[];SM.msg='Opening 
     SM.msg='Reading the list';smPaint();
     const {data}=await OCR.recognize(cv);SM.text=data.text||'';await smRun(SM.text)}
   catch(e){SM.st='error';SM.err=String(e&&e.message||e);render(true)}}
-const SAMPLE=`BY THE BOTTLE
+const SAMPLE=`BY THE GLASS
+2022 Benanti Etna Bianco 15 / 58
+2021 Marcel Lapierre Morgon 18 / 76
+2019 Bodegas Muga Rioja Reserva 17 / 70
+NV Billecart-Salmon Brut Réserve, Champagne 26 / 120
+BY THE BOTTLE
 SPARKLING
-NV Billecart-Salmon Brut Réserve, Champagne 120
 2021 Ferrari Trento DOC Brut 68
 WHITE
 2022 G.D. Vajra Langhe Riesling 72
 2022 Do Ferreiro Albariño, Rías Baixas 64
 2021 Domaine Vacheron Sancerre 89
-2022 Benanti Etna Bianco 58
 RED
-2021 Marcel Lapierre Morgon 76
 2020 Produttori del Barbaresco Barbaresco 95
 2019 Castello di Ama Chianti Classico Gran Selezione San Lorenzo 110
 2020 Tenuta delle Terre Nere Etna Rosso 62
-2019 Bodegas Muga Rioja Reserva 70
 2021 Domaine Jamet Côtes du Rhône 66
 2020 Ridge Lytton Springs 98
 2021 Felton Road Pinot Noir Bannockburn 115`;
 function smPaint(){const el=$('#smwork');if(el)el.querySelector('.smmsg').textContent=SM.msg}
-function pickCard(c,i){const lab=c.isNew?'Something new':i===0?'Top pick':'Also great';
-  return `<article class="pick"><div class="pk-h"><span class="pk-l">${lab}</span>${c.price!=null?`<span class="pk-p num">$${f0(c.price)}</span>`:''}</div>
-  <div class="pk-m"><div class="rt"><h3>${esc(c.name)}</h3><p>${esc([c.producer,c.vintage].filter(Boolean).join(' · '))}</p><p class="mt">${esc([c.sub||c.region,c.country].filter(Boolean).join(' · '))}${c.p.grapes.length?' · '+esc(c.p.grapes.slice(0,3).join(', ')):''}</p></div>${ring(c.r.pred,(c.lwin||c.name)+'p',56)}</div>
-  <p class="pk-c">${esc(c.r.conf)} · predicted for you</p>
-  <ul class="why">${c.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <div class="exp">${c.exp.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
-  ${c.p.notes?`<p class="mt" style="margin-top:8px">Typical notes: ${esc(c.p.notes)}</p>`:''}
-  <div class="pk-a"><button class="btn sm quiet" data-a="smwant" data-i="${i}">${ic('bookmark',18)} Want to Try</button><button class="btn sm" data-a="smrank" data-i="${i}">I had it, rank it</button></div></article>`}
+const priceTxt=c=>{const p=priceOf(c);if(p==null)return '';return `$${f0(p)}`+(SM.byGlass||c.bottle==null?' a glass':'')};
+function pickCard(c,i){const saved=S.want.some(x=>same(x,c)),g=c.p.grapes[0],weak=c.r.conf==='A bit of a stretch';
+  return `<article class="pick${i===0?' top':''}">
+  <div class="pk-m"><div class="rt"><h3>${esc(c.name)}</h3><p class="pv">${esc([c.producer,c.vintage].filter(Boolean).join(' · '))}</p></div>${ring(c.r.pred,(c.lwin||c.name)+'p',i===0?64:52)}</div>
+  <p class="pk-why">${esc(c.why[0])}</p>
+  <div class="exp">${c.isNew?`<span class="tag acc">New grape</span>`:''}${g?`<span class="tag">${esc(g)}</span>`:''}${c.exp.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${weak?`<span class="tag">Long shot</span>`:''}</div>
+  <div class="pk-f"><span class="pk-p num">${esc(priceTxt(c))}</span><span class="sp"></span><button class="ib${saved?' on':''}" data-a="smwant" data-i="${i}" aria-pressed="${saved}" aria-label="${saved?'Saved to':'Save to'} Want to Try">${ic(saved?'bookmarkF':'bookmark',22)}</button><button class="btn sm" data-a="smrank" data-i="${i}">Rank it</button></div></article>`}
 const f0=n=>Number.isInteger(n)?String(n):n.toFixed(2);
-V.somm=()=>{const n=S.wines.length;let body='';
-  const filt=`<div class="smf"><div class="segc" role="group" aria-label="Style">${[['any','Any'],['Red','Red'],['White','White'],['Sparkling','Bubbles'],['Rosé','Rosé']].map(([k,l])=>`<button class="${SM.filter===k?'on':''}" aria-pressed="${SM.filter===k}" data-a="smf" data-v="${k}">${l}</button>`).join('')}</div>
-    <label class="smb">Up to $<input id="smb" inputmode="decimal" value="${esc(SM.budget)}" placeholder="any" aria-label="Most you want to spend"></label></div>`;
-  if(SM.st==='work')body=`<div id="smwork" aria-busy="true"><p class="smmsg lwhint" style="margin:0 16px 12px">${esc(SM.msg)}</p>${[0,1].map(()=>`<div class="pick" aria-hidden="true"><div style="display:flex;gap:12px"><div class="rt" style="display:flex;flex-direction:column;gap:10px">${sk('30%',12)}${sk('80%',22)}${sk('55%',13)}${sk('65%',11)}</div>${sk('56px',56,'skc')}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">${sk('92%',12)}${sk('84%',12)}</div></div>`).join('')}</div>`;
-  else if(SM.st==='error')body=`<div class="rc" role="alert" style="margin-top:0"><b>That didn't work</b><p>${esc(SM.err)}</p></div>`;
+V.somm=()=>{const n=S.wines.length,start=SM.st==='idle'||SM.st==='error';let body='';
+  const chips=`<div class="toolbar smtools" role="group" aria-label="Filter the picks">${[['any','Any'],['Red','Red'],['White','White'],['Sparkling','Sparkling'],['Rosé','Rosé']].map(([k,l])=>`<button class="chip${SM.filter===k?' on':''}" aria-pressed="${SM.filter===k}" data-a="smf" data-v="${k}">${l}</button>`).join('')}</div><div class="toolbar smtools2" role="group" aria-label="Price"><button class="chip${SM.byGlass?' on':''}" aria-pressed="${!!SM.byGlass}" data-a="smglass">By the glass</button><label class="chip smb">Under $<input id="smb" inputmode="decimal" value="${esc(SM.budget)}" placeholder="–" aria-label="Most you want to spend"></label></div>`;
+  if(SM.st==='work')body=`<div id="smwork" aria-busy="true"><p class="smmsg lwhint" style="margin:0 16px 8px">${esc(SM.msg)}</p>${[64,52].map(r=>`<div class="pick" aria-hidden="true"><div style="display:flex;gap:12px"><div class="rt" style="display:flex;flex-direction:column;gap:10px">${sk('72%',22)}${sk('48%',13)}</div>${sk(r+'px',r,'skc')}</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">${sk('86%',13)}<div style="display:flex;gap:6px">${sk('72px',26)}${sk('88px',26)}${sk('64px',26)}</div></div></div>`).join('')}</div>`;
+  else if(SM.st==='error')body=`<div class="rc" role="alert"><b>That didn't work</b><p>${esc(SM.err)}</p></div>`;
   else if(SM.st==='done'){const all=SM.all||[];
-    body=(SM.picks.length?SM.picks.map(pickCard).join(''):`<div class="empty">Nothing on this list fits that filter${SM.budget?' and budget':''}</div>`)
-    +`<h2 class="sec-h">Everything I recognised · ${all.length} of ${SM.lines.length} lines</h2><div class="list">${all.slice(0,40).map(c=>`<div class="row"><div class="rt"><div class="nm" style="font-size:16px">${esc(c.name)}</div><div class="mt">${esc([c.producer,c.vintage,c.p.grapes[0],c.price!=null?'$'+f0(c.price):''].filter(Boolean).join(' · '))}${c.matched?'':' · matched by grape only'}</div></div><span class="sn num" style="color:${col(c.r.pred)}">${f1(c.r.pred)}</span></div>`).join('')}</div>
-    <p class="ffoot" style="margin:8px 16px 0">Scores here are predictions from your ${n} ranked wines, not ratings of the wines.</p>`}
-  const start=SM.st==='idle'||SM.st==='error';
-  return `<header class="band"><div class="band-row"><h1 class="lt">Sommelier</h1>${SM.st!=='idle'?`<button class="lnk" style="color:var(--acc-ink)" data-a="smreset">New list</button>`:''}</div></header>
-  ${start?`<div class="smhero">${ic('bottle',40,1.4)}<p>Photograph a restaurant's wine list and I'll suggest up to 3 bottles you're likely to enjoy, based on the ${n} wine${n===1?'':'s'} you've ranked.</p>
-    <label class="btn smcam">${ic('camera',22)} Take a photo of the list<input type="file" accept="image/*" capture="environment" id="smcam"></label>
-    <div class="smalt"><label class="lnk">Choose a photo<input type="file" accept="image/*" id="smlib"></label><button class="lnk" data-a="smtype">Type or paste it</button><button class="lnk" data-a="smsample">Try a sample list</button></div>
-    ${SM.typing?`<textarea id="smtxt" class="dnotes" style="margin:12px 0 0;width:100%" rows="7" placeholder="One wine per line, e.g. 2019 Vajra Barolo Albe 95">${esc(SM.text)}</textarea><button class="btn" style="margin-top:8px" data-a="smgo">Suggest wines</button>`:''}</div>`:''}
-  ${SM.img&&SM.st!=='idle'?`<img class="smimg" src="${SM.img}" alt="Your wine list photo">`:''}
-  ${filt}${body}<div style="height:24px"></div>`};
+    body=`<p class="smsum num">${all.length} wine${all.length===1?'':'s'} on the list · predicted from your ${n} ranking${n===1?'':'s'}</p>`
+    +(SM.picks.length?SM.picks.map(pickCard).join(''):`<div class="empty">Nothing on this list fits these filters</div>`)
+    +(all.length>SM.picks.length?`<details class="small"><summary>All ${all.length} wines<span class="sp"></span>${ic('chevD',18,2)}</summary><div class="list">${all.map(c=>`<div class="row"><div class="rt"><div class="nm" style="font-size:16px">${esc(c.name)}</div><div class="mt">${esc([c.producer,c.vintage,priceTxt(c)].filter(Boolean).join(' · '))}</div></div><span class="sn num" style="color:${col(c.r.pred)}">${f1(c.r.pred)}</span></div>`).join('')}</div></details>`:'')}
+  return `<header class="band"><div class="band-row"><h1 class="lt">Sommelier</h1>${start?'':`<button class="lnk" data-a="smreset">New list</button>`}</div></header>
+  ${chips}
+  ${start?`<div class="smhero">${ic('bottle',36,1.4)}<h2>Choose from the wine list</h2><p>Photograph it and get up to 3 wines you're likely to enjoy</p>
+    <label class="btn smcam">${ic('camera',22)}Photograph the list<input type="file" accept="image/*" capture="environment" id="smcam"></label>
+    <div class="smalt"><label class="btn quiet sm">Choose photo<input type="file" accept="image/*" id="smlib"></label><button class="btn quiet sm" data-a="smtype" aria-expanded="${!!SM.typing}">Type it</button></div>
+    ${SM.typing?`<textarea id="smtxt" class="dnotes" rows="6" placeholder="One wine per line, e.g. 2019 Vajra Barolo Albe 95">${esc(SM.text)}</textarea><button class="btn" data-a="smgo">Find my wines</button>`:''}</div>
+    <button class="lnk smex" data-a="smsample">See an example</button>`:''}
+  ${body}<div style="height:24px"></div>`};
 
 /* ---------- routing ---------- */
 const MAIN={feed:'feed',lists:'lists',country:'lists',region:'lists',somm:'somm',profile:'profile'};
@@ -881,11 +915,12 @@ const A={
   fsclose:()=>{ui.fs=false;ui.fq='';render()},
   fspick:el=>{const r=LW.res[+el.dataset.i];if(!r)return;startAdd();lwPick(r)},
   smf:el=>{SM.filter=el.dataset.v;if(SM.st==='done')smChoose(SM.k);render(true)},
+  smglass:()=>{SM.byGlass=!SM.byGlass;if(SM.st==='done')smChoose(SM.k);render(true)},
   smtype:()=>{SM.typing=!SM.typing;render(true);const t=$('#smtxt');if(t)t.focus()},
   smsample:()=>{SM.typing=true;SM.text=SAMPLE;SM.img='';smRun(SAMPLE)},
   smgo:()=>{const t=$('#smtxt');SM.text=t?t.value:SM.text;SM.img='';if(SM.text.trim())smRun(SM.text)},
   smreset:()=>{SM.st='idle';SM.picks=[];SM.img='';SM.err='';render()},
-  smwant:el=>{const c=SM.picks[+el.dataset.i];if(!c)return;S.want.unshift({name:c.name,producer:c.producer,vintage:c.vintage,country:c.country,region:c.region,grape:c.p.grapes[0]||'',style:c.style||'Red',from:'Sommelier'});save();toast('Saved to Want to Try')},
+  smwant:el=>{const c=SM.picks[+el.dataset.i];if(!c)return;const j=S.want.findIndex(x=>same(x,c));if(j>-1){S.want.splice(j,1);toast('Removed from Want to Try')}else{S.want.unshift({name:c.name,producer:c.producer,vintage:c.vintage,country:c.country,region:c.region,grape:c.p.grapes[0]||'',style:c.style||'Red',from:'Sommelier'});toast('Saved to Want to Try')}save();render(true)},
   smrank:el=>{const c=SM.picks[+el.dataset.i];if(!c)return;const k=c.country||'Italy';if(!COUNTRIES.includes(k))COUNTRIES.push(k);if(!REGIONS[k])REGIONS[k]=[];if(c.region&&!REGIONS[k].includes(c.region))REGIONS[k].push(c.region);
     startAdd({name:c.name,producer:c.producer,vintage:c.vintage,country:k,region:c.region||'',sub:c.sub||'',grape:c.p.grapes[0]||'',style:c.style||'Red',lwin:c.lwin||null})},
   lsopen:()=>{ui.ls=!ui.ls;if(!ui.ls)ui.lq='';render(true);if(ui.ls){const n=$('#lq');if(n)n.focus()}},
@@ -894,7 +929,7 @@ const A={
   lwmanual:()=>{ui.lwq='';const i=$('#lwq');if(i)i.value='';$('#manual').hidden=false;lwPaint();const n=$('#f-name');if(n)n.focus()},
   lwclear:()=>{ui.draft={name:'',producer:'',vintage:'',country:ui.draft.country,region:'',grape:'',style:'Red',notes:ui.draft.notes||''};layer();const n=$('#lwq');if(n)n.focus()},
   wine:el=>{const w=S.wines.find(x=>x.id===el.dataset.id);if(w)wineMenu(w)},
-  rm:el=>{S.wines=S.wines.filter(w=>w.id!==el.dataset.id);save();closeLayer();render(true);toast('Removed from Tasted')},
+  rm:el=>{const rw=S.wines.find(w=>w.id===el.dataset.id);S.wines=S.wines.filter(w=>w.id!==el.dataset.id);if(rw&&rw.band)respace(rw.band);save();closeLayer();render(true);toast('Removed from Tasted')},
   like:el=>{const id=el.dataset.id,i=S.liked.indexOf(id);i>-1?S.liked.splice(i,1):S.liked.push(id);save();render(true)},
   save:el=>{const it=findFeed(el.dataset.id);if(!it)return;const i=S.want.findIndex(x=>same(x,it.w));if(i>-1){S.want.splice(i,1);toast('Removed from Want to Try')}else{S.want.unshift({...it.w,from:first(it.who)});toast('Saved to Want to Try')}save();render(true)},
   addfrom:el=>{const it=findFeed(el.dataset.id);if(it)startAdd({...it.w})},
@@ -916,7 +951,7 @@ const A={
   done:()=>{ui.flow=null;layer();ui.lt='tasted';ui.sort='score';tab('lists')},
   again:()=>startAdd(),
   seeregion:()=>{const w=ui.res.w;ui.flow=null;layer();ui.lt='maps';tab('lists');go('country',{country:w.country})},
-  reset:()=>{S=seed();save();ui.f={country:'',region:'',grape:''};R=null;ui.flow=null;layer();tab('feed');toast('Demo data reset')}
+  reset:()=>{S=seed();ensureOrder();save();ui.f={country:'',region:'',grape:''};R=null;ui.flow=null;layer();tab('feed');toast('Demo data reset')}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(fn){e.preventDefault();fn(el)}});
 document.addEventListener('change',e=>{const t=e.target;
@@ -937,8 +972,8 @@ document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventD
   d.grape=GRAPES.find(g=>fold(g)===fold(d.grape))||d.grape;d.lwin=ui.draft.lwin||null;ui.draft=d;ui.flow='react';layer()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.flow&&ui.flow!=='result'){R=null;closeLayer()}});
 try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-render();
-setTimeout(()=>{ui.boot=false;if(ui.view==='feed')render(true);setTimeout(lwStart,400)},900);
+ensureOrder();render();
+setTimeout(()=>{ui.boot=false;if(ui.view==='feed')render(true);setTimeout(lwStart,400);setTimeout(()=>smLoad().catch(()=>{}),1200)},900);
 }
 </script>
 </body></html>
