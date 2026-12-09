@@ -7,6 +7,7 @@
 :root{color-scheme:light dark;
 --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
 --display:Italiana,"Didot",serif;
+  --name:ui-serif,"New York","Iowan Old Style",Georgia,serif;
 --acc:#B90041;--acc-ink:light-dark(#B90041,#FF5C8E);
 --shell:light-dark(#FFFFFF,#120C0E);--shell-ink:light-dark(#1B1517,#F7F0F2);--shell-2:light-dark(rgba(27,21,23,.56),rgba(247,240,242,.62));--shell-3:light-dark(rgba(27,21,23,.06),rgba(247,240,242,.14));
 --ground:light-dark(#F3F1F1,#0B0809);--cell:light-dark(#FFFFFF,#1A1416);--cell-2:light-dark(#EFECEC,#251E21);
@@ -86,6 +87,12 @@ button.row:active{background:var(--cell-2)}
 .sortbar{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 8px;min-height:44px}
 .sortbtn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--acc-ink);font-size:15px;font-weight:500;min-height:44px;padding:0 8px 0 0}
 .sortr{display:flex;align-items:center;gap:4px}
+.sortbar.one{gap:8px;padding:12px 16px 8px}
+.sortbar.one .sortbtn{flex:none;padding:0;gap:4px}
+.fchips{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sortbar.one [data-a=lsopen]{width:40px;flex:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchips .chip{font-size:14px;padding:0 7px 0 9px;gap:2px;min-height:36px}
 .asheet{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:8px;transform:translateY(16px);opacity:0;transition:transform .22s var(--ease),opacity .2s}
 #layer.on .asheet{transform:none;opacity:1}
 .asheet .grp{background:light-dark(rgba(249,248,248,.96),rgba(44,37,40,.96));border-radius:14px;overflow:hidden;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -188,7 +195,7 @@ button.row:active{background:var(--cell-2)}
 .oc:nth-child(2){animation-delay:.04s}.oc:nth-child(3){animation-delay:.08s}.oc:nth-child(4){animation-delay:.12s}
 @keyframes rise{to{transform:none;opacity:1}}
 .oh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.oh h2{font:400 26px/1.1 var(--display);margin:0}
+.oh h2{font:600 24px/1.15 var(--name);letter-spacing:-.3px;margin:0}
 .oh p{margin:4px 0 0;font-size:13px;color:var(--ink-2);font-weight:500}
 .ol{display:flex;align-items:center;gap:12px;font-size:17px;padding:8px 20px}
 .ol .segc{flex:1;display:flex}.ol .segc button{flex:1}
@@ -212,7 +219,7 @@ button.row:active{background:var(--cell-2)}
 .pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0}
 .bx{border:1.5px solid var(--line);border-radius:18px;background:var(--cell);min-height:164px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;transition:transform .12s var(--ease),border-color .15s,background-color .15s}
 .bx:hover{border-color:var(--acc-ink)}.bx:active{transform:scale(.97);background:var(--cell-2)}
-.bx b{font:400 18px/1.15 var(--display);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bx b{font:600 17px/1.2 var(--name);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bx span{font-size:13px;color:var(--ink-2)}
 .orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;border:3px solid var(--cell);display:grid;place-items:center;font-weight:600;font-size:13px;pointer-events:none}
 .cact{display:flex;justify-content:space-between;align-items:center}
@@ -220,7 +227,7 @@ button.row:active{background:var(--cell-2)}
 .cact .tt{border:1.5px solid var(--acc-ink);border-radius:14px;padding:0 18px}
 .hint{font-size:13px;color:var(--ink-2);text-align:center;margin:0}
 .res{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.res h2{font:400 30px/1.1 var(--display);margin:4px 0 0}
+.res h2{font:600 26px/1.15 var(--name);letter-spacing:-.3px;margin:4px 0 0}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:8px}
 .facts div{background:var(--cell-2);border-radius:12px;padding:12px 4px;display:flex;flex-direction:column;align-items:center}
 .facts b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -281,7 +288,7 @@ button.row:active{background:var(--cell-2)}
 .smsum{font-size:13px;color:var(--ink-2);margin:12px 16px 8px}
 .pick{background:var(--cell);border-radius:24px;margin:0 12px 8px;padding:16px 20px 8px}
 .pk-m{display:flex;gap:12px;align-items:flex-start}
-.pick h3{font:400 22px/1.15 var(--display);margin:2px 0 4px;text-wrap:balance}
+.pick h3{font:600 21px/1.2 var(--name);letter-spacing:-.2px;margin:2px 0 4px;text-wrap:balance}
 .pick.top h3{font-size:26px}
 .pick .pv{margin:0;font-size:15px;color:var(--ink-2)}
 .pk-why{margin:12px 0 0;font-size:15px;line-height:1.4}
@@ -487,9 +494,8 @@ const lsBtn=()=>`<button class="ib" data-a="lsopen" aria-label="Search your list
 const lsBar=ph=>ui.ls?`<div class="lsbar"><label class="lsrch">${ic('search',18)}<input id="lq" value="${esc(ui.lq)}" placeholder="${ph}" autocomplete="off" enterkeyhint="search" aria-label="${ph}"><button type="button" class="lnk" data-a="lsclose">Cancel</button></label></div>`:'';
 function tasted(){const f=ui.f;let ws=S.wines.filter(w=>(!f.country||w.country===f.country)&&(!f.region||w.region===f.region)&&(!f.grape||w.grape===f.grape)&&lmatch(w));
   ws=[...ws].sort(ui.sort==='score'?(a,b)=>b.score-a.score:(a,b)=>b.added-a.added);
-  const chip=(k,l)=>f[k]?`<button class="chip on" data-a="clr" data-k="${k}" aria-label="Clear ${l} filter">${esc(f[k])} ${ic('x',14,2)}</button>`:`<button class="chip" data-a="fmenu" data-k="${k}">${l} ${ic('chevD',14,2)}</button>`;
-  return `<div class="toolbar">${chip('country','Country')}${chip('region','Region')}${chip('grape','Grape')}</div>
-  <div class="sortbar"><button class="sortbtn" data-a="sortmenu" aria-haspopup="dialog" aria-label="Sort: ${SORTS[ui.sort]}. Change">${ic('sort',18,2)}${SORTS[ui.sort]}</button><div class="sortr"><span class="count num">${ws.length} wine${ws.length===1?'':'s'}</span>${lsBtn()}</div></div>
+  const chip=(k,l)=>f[k]?`<button class="chip on" data-a="clr" data-k="${k}" aria-label="Clear ${l} filter">${esc(f[k])}${ic('x',12,2)}</button>`:`<button class="chip" data-a="fmenu" data-k="${k}">${l}${ic('chevD',12,2)}</button>`;
+  return `<div class="sortbar one"><button class="sortbtn" data-a="sortmenu" aria-haspopup="dialog" aria-label="Sort: ${SORTS[ui.sort]}. Change">${ic('sort',18,2)}${ui.sort==='score'?'Score':'Date'}</button><div class="fchips" role="group" aria-label="Filters">${chip('country','Country')}${chip('region','Region')}${chip('grape','Grape')}</div>${lsBtn()}</div>
   ${lsBar('Search your tasted wines')}
   <div class="list">${ws.length?ws.map((w,i)=>ui.sort==='score'?row(w,S.wines.filter(x=>x.score>w.score).length+1):row(w,null,` · ${fmtD(w.added)}`)).join(''):`<div class="empty">${ui.lq.trim()?`No tasted wines match “${esc(ui.lq.trim())}”`:'No wines match these filters'}</div>`}</div>`}
 function want(){if(!S.want.length)return `<div class="empty">Nothing saved yet. Tap the bookmark on a friend's wine to save it here</div>`;const ws=S.want.map((w,i)=>[w,i]).filter(([w])=>lmatch(w));
@@ -730,6 +736,16 @@ const grapeOf=(k,name)=>{const f=fold(name).trim();return k.grapes[k.gf[f]]?k.gf
 // grapes named in free text: longest alias first, whole words only
 function grapesInText(k,t){const f=' '+fold(t).replace(/[^a-z0-9]+/g,' ')+' ',out=[];let s=f;
   for(const a of k.syl){if(a.length<4)continue;const i=s.indexOf(' '+a.replace(/[^a-z0-9]+/g,' ')+' ');if(i>-1){const g=k.syn[a];if(!out.includes(g))out.push(g);s=s.slice(0,i)+' '.repeat(a.length+2)+s.slice(i+a.length+2)}}return out}
+function lev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+function grapesFuzzy(k,t){if(!k._one)k._one=k.syl.filter(a=>/^[a-z]{6,}$/.test(a));const out=[];
+  for(const w of fold(t).split(/[^a-z]+/)){if(w.length<6)continue;for(const a of k._one){if(w===a)continue;if((w.length>=a.length+3&&w.startsWith(a))||(a.length>=7&&lev1(w,a))){const g=k.syn[a];if(g&&!out.includes(g))out.push(g)}}}
+  // a grape stuck to the next word: check the rest of a long token too
+  for(const w of fold(t).split(/[^a-z]+/))for(const a of k._one)if(w.length>=a.length+6&&w.startsWith(a)){const rest=w.slice(a.length+1);for(const b of k._one)if(b.length>=7&&(rest===b||lev1(rest,b))){const g=k.syn[b];if(g&&!out.includes(g))out.push(g)}}
+  return out}
+// show a bent grape name the way it's spelled ("Grenachelmontepulcians" -> "Grenache/Montepulciano")
+function fixGrapeWords(k,text){if(!k._one)grapesFuzzy(k,'');return text.replace(/[A-Za-zÀ-ÿ]{6,}[’']?/g,w0=>{const w=fold(w0).replace(/[^a-z]/g,'');if(k.syn[w])return w0;
+  for(const a of k._one)if(w.length>=a.length+6&&w.startsWith(a)){const rest=w.slice(a.length+1);for(const b of k._one)if(b.length>=7&&(rest===b||lev1(rest,b)))return k.syn[a]+'/'+k.syn[b]}
+  for(const a of k._one)if(a.length>=7&&lev1(w,a))return k.syn[a];return w0})}
 function grapesFromRules(k,t,colour){const f=' '+fold(t).replace(/[^a-z0-9]+/g,' ')+' ';const hit=p=>f.includes(' '+p.replace(/[^a-z0-9]+/g,' ')+' ');
   for(const pr of ['override','fallback'])for(const [p,pat,c,g] of k.app)if(p===pr&&hit(pat)&&(!c||!colour||c===colour))return g.split(';').filter(Boolean);return []}
 const climateOf=(k,w)=>k.climate[fold(w.sub||'')]||k.climate[fold(w.region||'')]||REG_CLIM[w.region]||COUNTRY_CLIM[w.country]||'Moderate';
@@ -794,16 +810,26 @@ function expect(k,c){const v=c.p.v,t=[];
 const HEAD={R:/^(red|reds|red wines?|rosso|rossi|tinto|tintos|rouge|rouges)$/,W:/^(white|whites|white wines?|bianco|bianchi|blanco|blancos|blanc|blancs)$/,S:/^(sparkling|sparkling wines?|bubbles|champagne|champagne (and|&) sparkling|sparkling (and|&) champagne|spumante|cava|fizz)$/,P:/^(rose|roses|rose wines?|rosado|rosato|pink)$/,D:/^(dessert wines?|sweet wines?|fortified( wines?)?|stickies|port (and|&) sherry)$/};
 // sections and lines that are food or drinks other than wine
 const NONWINE_H=/^(signature |house |classic )?(cocktails?|beers?|draft|draught|on tap|cans?( (and|&) bottles)?|ciders?|spirits?|whisk(e)?y|bourbon|tequila|mezcal|gin|vodka|rum|amari|amaro|aperitifs?|digestifs?|zero proof|non alcoholic|mocktails?|spirit free|coffee|tea|soft drinks|food|snacks?|bar snacks|small plates|large plates|plates|shares?|to share|appetizers?|apps|starters?|antipasti|mains?|entrees?|sides?|salads?|pasta|pizza|raw bar|cheeses?|charcuterie|desserts?|sweets|brunch|lunch|dinner)$/;
-const FOOD=/\b(cheese|bread|fries|frites|olives?|oysters?|salad|burger|sandwich|chicken|pork|beef|steak|lamb|duck|fish|salmon|tuna|shrimp|prawns?|crudo|tartare|carpaccio|aioli|sauce|served with|fried|grilled|roasted|toast|crostini|bruschetta|board|chips|dip|hummus|burrata|ricotta|mozzarella|parmesan|risotto|gnocchi|tacos?|wings|soup|cake|chocolate|ice cream|gelato|sorbet|honey|jam|eggs?|mushrooms?|potato(es)?|vegetables?|greens|syrup|bitters|shaken|stirred|on the rocks|soda|tonic|juice|garnish|gin|vodka|rum|tequila|mezcal|whiske?y|bourbon|ipa|lager|pilsner|stout|ale|cider|negroni|spritz|martini|margarita|old fashioned)\b/;
-const WINE_KW=/\b(wine|vino|vin|doc|docg|aoc|aop|igt|igp|ava|riserva|reserva|crianza|brut|cuvee|grand cru|premier cru|1er cru|chateau|domaine|bodegas?|weingut|tenuta|cantina|azienda|clos|nv|blanc de|rosato|rosado|spatlese|kabinett|auslese|demi sec|champagne|cava|prosecco|cremant|franciacorta|lambrusco)\b/;
+const FOOD=/\b(cheese|bread|fries|frites|olives?|oysters?|salad|burger|sandwich|chicken|pork|beef|steak|lamb|duck|fish|salmon|tuna|shrimp|prawns?|crudo|tartare|carpaccio|aioli|sauce|served with|fried|grilled|roasted|toast|crostini|bruschetta|board|chips|dip|hummus|burrata|ricotta|mozzarella|parmesan|risotto|gnocchi|tacos?|wings|soup|cake|chocolate|ice cream|gelato|sorbet|honey|jam|eggs?|mushrooms?|potato(es)?|vegetables?|greens|juice|pesto|salame|salami|prosciutto|speck|guanciale|pecorino|parmigiano|scamorza|truffle|almonds?|capers?|pickled|veggies?|tomato|arugula|basil|squash|blossoms?|battered|baked|pate)\b/;
+const COCKTAIL=/\b(cocktails?|vermouth|bitters|spritz|negroni|americano|martini|margarita|old fashioned|infused|liqueur|aperol|campari|amaro|amari|gin|vodka|rum|tequila|mezcal|whiske?y|bourbon|cognac|brandy|grappa|shrub|syrup|tonic|soda|garnish|shaken|stirred|on the rocks|mocktail|non ?alcoholic|alcohol free|zero proof|phony|beer|lager|ipa|pilsner|stout|cider|sake|kombucha)\b/;
+// words that, in an all-caps heading, mean the section below is not wine
+const NONWINE_W=/\b(cocktails?|spritz|aperitifs?|digestifs?|non ?alcoholic|zero proof|mocktails?|beers?|ciders?|spirits?|bites|snacks?|plates|appetizers?|antipasti|starters?|mains?|entrees?|sides?|salads?|pasta|pizza|pinsa|cheeses?|charcuterie|desserts?|dolci|food|kitchen|brunch|lunch|dinner|coffee|tea)\b/;
+const WINE_KW=/\b(wine|vino|vin|doc|docg|aoc|aop|igt|igp|ava|riserva|reserva|crianza|brut|cuvee|grand cru|premier cru|1er cru|chateau|domaine|bodegas?|weingut|tenuta|cantina|azienda|clos|nv|blanc de|rosato|rosado|spatlese|kabinett|auslese|demi sec|champagne|cava|prosecco|cremant|franciacorta|lambrusco|sparkling|spumante|frizzante|biodynamic|pet nat|petillant|orange wine|skin contact)\b/;
 const GLASS_H=/^(wines? )?(by the glass|by glass|glass(es)?|by the glass (and|&) carafe|pours?)$/,BOTTLE_H=/^(wines? )?(by the bottle|bottles?|bottle list|half bottles?|magnums?|large formats?)$/;
 const NUM=/(?:[$€£]\s?)?\b\d{1,4}(?:[.,]\d{2})?\b/g,YEAR=/^(19[5-9]\d|20[0-3]\d)$/;
 const money=s=>parseFloat(s.replace(/[^\d.,]/g,'').replace(',','.'));
 // Lines become {text, vintage, glass price, bottle price, section colour, country}
 function smParse(text){const out=[];let cc='',cn='',gl=false,nw=false;const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
   for(const raw of text.split(/\r?\n/)){let l=raw.replace(/[•·…_|]+|\.{2,}/g,' ').replace(/\s+/g,' ').trim();
-    const f=fold(l).replace(/[^a-z& ]+/g,' ').replace(/\s+/g,' ').trim();
-    if(NONWINE_H.test(f)){nw=true;continue}
+    l=l.replace(/^(?:[^A-Za-z0-9]+\s*|(?!(?:de|di|da|du|la|le|el|il|lo)\s)[a-z]{1,2}\s+)+/,'').replace(/\s+(?:[^A-Za-z0-9$€£]+|[a-z])$/,'').trim();
+    const f=fold(l).replace(/[^a-z& ]+/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(w=>w.length>1||w==='&').join(' ');
+    const letters=l.replace(/[^A-Za-z]/g,''),caps=letters.length>=4&&letters.replace(/[^A-Z]/g,'').length/letters.length>.75&&!/\d{2}/.test(l);
+    if(NONWINE_H.test(f)||(caps&&NONWINE_W.test(f))){nw=true;continue}
+    if(caps&&/\bhappy hours?\b/.test(f))continue;
+    if(caps&&/\b(rose|rosato|rosado|pink)\b/.test(f)){cc='P';nw=false;continue}
+    if(caps&&/\b(sparkling|bubbles|spumante|champagne)\b/.test(f)){cc='S';nw=false;continue}
+    if(caps&&/\b(red|reds|rosso|rossi|tinto)\b/.test(f)){cc='R';nw=false;continue}
+    if(caps&&/\b(white|whites|bianco|bianchi|blanco|orange)\b/.test(f)){cc='W';nw=false;continue}
     if(GLASS_H.test(f)){gl=true;nw=false;continue}if(BOTTLE_H.test(f)){gl=false;nw=false;continue}
     let h=null;for(const k in HEAD)if(HEAD[k].test(f))h=k;if(h){cc=h;nw=false;continue}
     if(l.length<4||!/[a-z]{3}/i.test(l))continue;
@@ -817,24 +843,31 @@ function smParse(text){const out=[];let cc='',cn='',gl=false,nw=false;const coun
     if(ps.length>=2&&ps.at(-2)<ps.at(-1)){glass=ps.at(-2);bottle=ps.at(-1)}else if(ps.length){if(gl)glass=ps.at(-1);else bottle=ps.at(-1)}
     const name=l.replace(NUM,' ').replace(/\b(btl|bottle|glass|gl|ml|cl|oz)\b/ig,' ').replace(/\s+/g,' ').replace(/^[\s,\-–—:/]+|[\s,\-–—:/]+$/g,'').trim();
     if(name.replace(/[^a-z]/gi,'').length<4)continue;
-    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn,nw})}
+    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn,nw,caps})}
   return out}
 const CC_STYLE={R:'Red',W:'White',S:'Sparkling',P:'Rosé',D:'White'};
 // Is this line a wine? Food or cocktail words, a non-wine section, or a weak database match with nothing else wine-like all say no
-function isWine(k,ln,m){const f=' '+fold(ln.raw).replace(/[^a-z0-9]+/g,' ')+' ',gs=grapesFromRules(k,ln.text,'').length+grapesInText(k,ln.text).length>0,kw=WINE_KW.test(f),yr=!!ln.vintage,strong=m&&m.ok&&m.cover>=.75;
+function isWine(k,ln,m){const f=' '+fold(ln.raw).replace(/[^a-z0-9]+/g,' ')+' ',gs=grapesFromRules(k,ln.text,'').length+grapesInText(k,ln.text).length+grapesFuzzy(k,ln.text).length>0,kw=WINE_KW.test(f),yr=!!ln.vintage,price=ln.glass!=null||ln.bottle!=null;
+  const words=fold(ln.text).split(/[^a-z]+/).filter(w=>w.length>2).length;
+  if(COCKTAIL.test(f))return false;
   if(FOOD.test(f)&&!(gs&&(kw||yr)))return false;
-  if(ln.nw&&!(gs||kw))return false;
-  if(m&&m.ok&&!gs&&!kw&&!yr&&!strong)return false;
-  return !!(gs||kw||yr||(m&&m.ok))}
+  if(ln.nw&&!(gs||kw||yr))return false;
+  if(ln.caps&&!price&&!yr)return false;
+  if(gs||kw||yr)return true;
+  return !!(m&&m.ok&&m.cover>=.75&&words>=2&&price)}
 function smCands(k,lines,matches){const out=[];SM.skipped=0;
   lines.forEach((ln,i)=>{const m=matches[i];let c;if(!isWine(k,ln,m)){SM.skipped++;return}
     if(m&&m.ok){const r=m.rec,want=CC_STYLE[ln.cc],got=(STY[r.style]||[''])[0];
       c={line:ln,name:r.name,producer:r.producer,country:r.country,region:r.region,sub:r.sub,grapes:r.grapes,style:got||want||'',lwin:r.lwin,matched:true};
+      // the match is a different producer's wine: show what the list says, keep only the grape and region it taught us
+      const lt=' '+fold(ln.text).replace(/[^a-z0-9]+/g,' ')+' ',pw=fold(r.producer||'').split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(domaine|chateau|tenuta|azienda|agricola|cantina|cantine|bodegas?|weingut|winery|vineyards?|estate|the|and|del|della|dei|des|les)$/.test(w));
+      if(pw.length&&!pw.some(w=>lt.includes(' '+w+' '))){c.name=ln.text;c.producer='';c.lwin=null;c.matched=false}
       // the list's own section heading wins over a wrong-colour match (e.g. a red listed, only the white in the database)
       if(want&&got&&want!==got&&ln.cc!=='D'){c.name=ln.text;c.style=want;c.grapes='';c.sub='';c.lwin=null;c.matched=false}}
-    else{const gs=grapesFromRules(k,ln.text,'').concat(grapesInText(k,ln.text));if(!gs.length)return;
-      c={line:ln,name:ln.text,producer:'',country:ln.cn||'',region:'',sub:'',grapes:[...new Set(gs)].join(';'),style:CC_STYLE[ln.cc]||(k.grapes[grapeOf(k,gs[0])]?.c==='White'?'White':'Red'),matched:false}}
-    c.vintage=ln.vintage;c.glass=ln.glass;c.bottle=ln.bottle;c.p=profile(k,c);if(ln.cc==='D')c.p.v[4]=Math.max(c.p.v[4],4);out.push(c)});
+    else{const gs=grapesFromRules(k,ln.text,'').concat(grapesInText(k,ln.text));if(!gs.length)gs.push(...grapesFuzzy(k,ln.text));
+      if(!gs.length&&!ln.vintage&&!WINE_KW.test(' '+fold(ln.raw)+' '))return;
+      c={line:ln,name:ln.text,producer:'',country:ln.cn||'',region:'',sub:'',grapes:[...new Set(gs)].join(';'),style:CC_STYLE[ln.cc]||(gs.length&&k.grapes[grapeOf(k,gs[0])]?.c==='White'?'White':gs.length?'Red':'White'),matched:false}}
+    if(!c.matched)c.name=fixGrapeWords(k,c.name).replace(/^[^A-Za-z0-9À-ÿ]+/,'').trim();c.vintage=ln.vintage;c.glass=ln.glass;c.bottle=ln.bottle;c.p=profile(k,c);if(ln.cc==='D')c.p.v[4]=Math.max(c.p.v[4],4);out.push(c)});
   return out}
 const priceOf=c=>SM.byGlass?c.glass:(c.bottle??c.glass);
 function smChoose(k){const M=tasteModel(k);let cs=SM.cands.filter(c=>(SM.filter==='any'||c.style===SM.filter)&&(!SM.byGlass||c.glass!=null));
