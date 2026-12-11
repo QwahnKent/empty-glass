@@ -818,7 +818,7 @@ const HEAD={R:/^(red|reds|red wines?|rosso|rossi|tinto|tintos|rouge|rouges)$/,W:
 // sections and lines that are food or drinks other than wine
 const NONWINE_H=/^(signature |house |classic )?(cocktails?|beers?|draft|draught|on tap|cans?( (and|&) bottles)?|ciders?|spirits?|whisk(e)?y|bourbon|tequila|mezcal|gin|vodka|rum|amari|amaro|aperitifs?|digestifs?|zero proof|non alcoholic|mocktails?|spirit free|coffee|tea|soft drinks|food|snacks?|bar snacks|small plates|large plates|plates|shares?|to share|appetizers?|apps|starters?|antipasti|mains?|entrees?|sides?|salads?|pasta|pizza|raw bar|cheeses?|charcuterie|desserts?|sweets|brunch|lunch|dinner)$/;
 const FOOD=/\b(cheese|bread|fries|frites|olives?|oysters?|salad|burger|sandwich|chicken|pork|beef|steak|lamb|duck|fish|salmon|tuna|shrimp|prawns?|crudo|tartare|carpaccio|aioli|sauce|served with|fried|grilled|roasted|toast|crostini|bruschetta|board|chips|dip|hummus|burrata|ricotta|mozzarella|parmesan|risotto|gnocchi|tacos?|wings|soup|cake|chocolate|ice cream|gelato|sorbet|honey|jam|eggs?|mushrooms?|potato(es)?|vegetables?|greens|juice|pesto|salame|salami|prosciutto|speck|guanciale|pecorino|parmigiano|scamorza|truffle|almonds?|capers?|pickled|veggies?|tomato|arugula|basil|squash|blossoms?|battered|baked|pate)\b/;
-const COCKTAIL=/\b(cocktails?|vermouth|bitters|spritz|negroni|americano|martini|margarita|old fashioned|infused|liqueur|aperol|campari|amaro|amari|gin|vodka|rum|tequila|mezcal|whiske?y|bourbon|cognac|brandy|grappa|shrub|syrup|tonic|soda|garnish|shaken|stirred|on the rocks|mocktail|non ?alcoholic|alcohol free|zero proof|phony|beer|lager|ipa|pilsner|stout|cider|sake|kombucha)\b/;
+const COCKTAIL=/\b(cocktails?|vermouth|bitters|spritz|negroni|americano|martini|margarita|old fashioned|infused|liqueur|aperol|campari|amaro|amari|gin|vodka|rum|tequila|mezcal|whiske?y|bourbon|cognac|brandy|grappa|shrub|syrup|tonic|soda|garnish|shaken|stirred|on the rocks|mocktail|non ?alcoholic|alcohol free|zero proof|phony|beer|lager|ipa|pilsner|stout|cider|sake|kombucha|lemonade|limonata|aranciata|chinotto|latte|mocha|espresso|cappuccino|coffee|cafe au lait|hot chocolate|juice|sparkling water|soda water|still water|cola|ginger beer|mule|seltzer|tea)\b/;
 // words that, in an all-caps heading, mean the section below is not wine
 const NONWINE_W=/\b(cocktails?|spritz|aperitifs?|digestifs?|non ?alcoholic|zero proof|mocktails?|beers?|ciders?|spirits?|bites|snacks?|plates|appetizers?|antipasti|starters?|mains?|entrees?|sides?|salads?|pasta|pizza|pinsa|cheeses?|charcuterie|desserts?|dolci|food|kitchen|brunch|lunch|dinner|coffee|tea)\b/;
 const WINE_KW=/\b(wine|vino|vin|doc|docg|aoc|aop|igt|igp|ava|riserva|reserva|crianza|brut|cuvee|grand cru|premier cru|1er cru|chateau|domaine|bodegas?|weingut|tenuta|cantina|azienda|clos|nv|blanc de|rosato|rosado|spatlese|kabinett|auslese|demi sec|champagne|cava|prosecco|cremant|franciacorta|lambrusco|sparkling|spumante|frizzante|biodynamic|pet nat|petillant|orange wine|skin contact)\b/;
@@ -826,19 +826,21 @@ const GLASS_H=/^(wines? )?(by the glass|by glass|glass(es)?|by the glass (and|&)
 const NUM=/(?:[$€£]\s?)?\b\d{1,4}(?:[.,]\d{2})?\b/g,YEAR=/^(19[5-9]\d|20[0-3]\d)$/;
 const money=s=>parseFloat(s.replace(/[^\d.,]/g,'').replace(',','.'));
 // Lines become {text, vintage, glass price, bottle price, section colour, country}
-function smParse(text){const out=[];let cc='',cn='',gl=false,nw=false;const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
-  for(const raw of text.split(/\r?\n/)){let l=raw.replace(/[•·…_|]+|\.{2,}/g,' ').replace(/\s+/g,' ').trim();
+function smParse(text){const out=[];let cc='',cn='',gl=false,nw=false,ws=false;const countries=Object.keys(REGIONS).map(c=>[fold(c),c]);
+  for(const raw of text.split(/\r?\n/)){if(raw==='@@'){nw=false;continue}let l=raw.replace(/[•·…_|]+|\.{2,}/g,' ').replace(/\s+/g,' ').trim();
     l=l.replace(/^(?:[^A-Za-z0-9]+\s*|(?!(?:de|di|da|du|la|le|el|il|lo)\s)[a-z]{1,2}\s+)+/,'').replace(/\s+(?:[^A-Za-z0-9$€£]+|[a-z])$/,'').trim();
     const f=fold(l).replace(/[^a-z& ]+/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(w=>w.length>1||w==='&').join(' ');
     const letters=l.replace(/[^A-Za-z]/g,''),caps=letters.length>=4&&letters.replace(/[^A-Z]/g,'').length/letters.length>.75&&!/\d{2}/.test(l);
-    if(NONWINE_H.test(f)||(caps&&NONWINE_W.test(f))){nw=true;continue}
+    if(!/\d/.test(l)&&f.split(' ').length<=5&&/\b(the|by|hy|bv) (glass|bottle)\b/.test(f)){gl=/glass/.test(f);nw=false;ws=true;continue}
+    const allHead=f.split(' ').every(w=>HEADWORDS.has(w)||w.length<3),short=f.split(' ').length<=4&&!/\d{2}/.test(l);
+    if(NONWINE_H.test(f)||((caps||short)&&NONWINE_W.test(f))){nw=true;ws=false;continue}
     if(caps&&/\bhappy hours?\b/.test(f))continue;
-    if(caps&&/\b(rose|rosato|rosado|pink)\b/.test(f)){cc='P';nw=false;continue}
-    if(caps&&/\b(sparkling|bubbles|spumante|champagne)\b/.test(f)){cc='S';nw=false;continue}
-    if(caps&&/\b(red|reds|rosso|rossi|tinto)\b/.test(f)){cc='R';nw=false;continue}
-    if(caps&&/\b(white|whites|bianco|bianchi|blanco|orange)\b/.test(f)){cc='W';nw=false;continue}
-    if(GLASS_H.test(f)){gl=true;nw=false;continue}if(BOTTLE_H.test(f)){gl=false;nw=false;continue}
-    let h=null;for(const k in HEAD)if(HEAD[k].test(f))h=k;if(h){cc=h;nw=false;continue}
+    if(caps&&allHead&&/\b(rose|rosato|rosado|pink)\b/.test(f)){cc='P';nw=false;ws=true;continue}
+    if(caps&&allHead&&/\b(sparkling|bubbles|spumante|champagne)\b/.test(f)){cc='S';nw=false;ws=true;continue}
+    if(caps&&allHead&&/\b(red|reds|rosso|rossi|tinto)\b/.test(f)){cc='R';nw=false;ws=true;continue}
+    if(caps&&allHead&&/\b(white|whites|bianco|bianchi|blanco|orange)\b/.test(f)){cc='W';nw=false;ws=true;continue}
+    if(GLASS_H.test(f)){gl=true;nw=false;ws=true;continue}if(BOTTLE_H.test(f)){gl=false;nw=false;ws=true;continue}
+    let h=null;for(const k in HEAD)if(HEAD[k].test(f))h=k;if(h){cc=h;nw=false;ws=true;continue}
     if(l.length<4||!/[a-z]{3}/i.test(l))continue;
     const ct=countries.find(([x])=>x===f||f==='wines of '+x);if(ct){cn=ct[1];nw=false;continue}
     if(/^(wine list|wines|carafe|coravin|list)$/.test(f))continue;
@@ -847,10 +849,13 @@ function smParse(text){const out=[];let cc='',cn='',gl=false,nw=false;const coun
     if(ms.length>1&&ms[0].index===0)ms=ms.slice(1); // a bin number at the start of the line
     const ps=ms.map(m=>money(m[0])).filter(p=>p>=4&&p<10000);
     let glass=null,bottle=null;
-    if(ps.length>=2&&ps.at(-2)<ps.at(-1)){glass=ps.at(-2);bottle=ps.at(-1)}else if(ps.length){if(gl)glass=ps.at(-1);else bottle=ps.at(-1)}
+    const eg=l.match(/\b(?:gl|glass|gls)\.?\s*[$€£]?\s?(\d{1,4})|[$€£]\s?(\d{1,4})(?:[.,]\d{2})?\s*\/\s*(?:glass|gl)\b/i),eb=l.match(/\b(?:btl|bottle|bt)\.?\s*[$€£]?\s?(\d{1,4})|[$€£]\s?(\d{1,4})(?:[.,]\d{2})?\s*\/\s*(?:bottle|btl)\b/i);
+    if(eg||eb){if(eg)glass=+(eg[1]||eg[2]);if(eb)bottle=+(eb[1]||eb[2])}
+    else if(ps.length>=3&&ps.at(-3)<ps.at(-1)&&ps.at(-2)<ps.at(-1)){glass=ps.at(-3);bottle=ps.at(-1)}
+    else if(ps.length>=2&&ps.at(-2)<ps.at(-1)){glass=ps.at(-2);bottle=ps.at(-1)}else if(ps.length){if(gl)glass=ps.at(-1);else bottle=ps.at(-1)}
     const name=l.replace(NUM,' ').replace(/\b(btl|bottle|glass|gl|ml|cl|oz)\b/ig,' ').replace(/\s+/g,' ').replace(/^[\s,\-–—:/]+|[\s,\-–—:/]+$/g,'').trim();
     if(name.replace(/[^a-z]/gi,'').length<4)continue;
-    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn,nw,caps})}
+    out.push({raw:l,text:name,vintage,glass,bottle,cc,cn,nw,caps,ws:ws&&!nw})}
   return out}
 const CC_STYLE={R:'Red',W:'White',S:'Sparkling',P:'Rosé',D:'White'};
 // Is this line a wine? Food or cocktail words, a non-wine section, or a weak database match with nothing else wine-like all say no
@@ -861,9 +866,10 @@ function isWine(k,ln,m){const f=' '+fold(ln.raw).replace(/[^a-z0-9]+/g,' ')+' ',
   if(ln.nw&&!(gs||kw||yr))return false;
   if(ln.caps&&!price&&!yr)return false;
   if(gs||kw||yr)return true;
+  if(ln.ws&&price&&words>=2)return true;
   return !!(m&&m.ok&&m.cover>=.75&&words>=2&&price)}
-function smCands(k,lines,matches){const out=[];SM.skipped=0;
-  lines.forEach((ln,i)=>{const m=matches[i];let c;if(!isWine(k,ln,m)){SM.skipped++;return}
+function smCands(k,lines,matches){const out=[];SM.skipped=0;const priced=lines.filter(l=>l.glass!=null||l.bottle!=null).length/Math.max(1,lines.length);
+  lines.forEach((ln,i)=>{const m=matches[i];let c;if(!isWine(k,ln,m)||(priced>=.6&&ln.glass==null&&ln.bottle==null&&!ln.vintage&&!(m&&m.ok&&m.cover>=.9))){SM.skipped++;return}
     if(m&&m.ok){const r=m.rec,want=CC_STYLE[ln.cc],got=(STY[r.style]||[''])[0];
       c={line:ln,name:r.name,producer:r.producer,country:r.country,region:r.region,sub:r.sub,grapes:r.grapes,style:got||want||'',lwin:r.lwin,matched:true};
       // the match is a different producer's wine: show what the list says, keep only the grape and region it taught us
@@ -872,7 +878,7 @@ function smCands(k,lines,matches){const out=[];SM.skipped=0;
       // the list's own section heading wins over a wrong-colour match (e.g. a red listed, only the white in the database)
       if(want&&got&&want!==got&&ln.cc!=='D'){c.name=ln.text;c.style=want;c.grapes='';c.sub='';c.lwin=null;c.matched=false}}
     else{const gs=grapesFromRules(k,ln.text,'').concat(grapesInText(k,ln.text));if(!gs.length)gs.push(...grapesFuzzy(k,ln.text));
-      if(!gs.length&&!ln.vintage&&!WINE_KW.test(' '+fold(ln.raw)+' '))return;
+      if(!gs.length&&!ln.vintage&&!WINE_KW.test(' '+fold(ln.raw)+' ')&&!(ln.ws&&(ln.glass!=null||ln.bottle!=null)))return;
       c={line:ln,name:ln.text,producer:'',country:ln.cn||'',region:'',sub:'',grapes:[...new Set(gs)].join(';'),style:CC_STYLE[ln.cc]||(gs.length&&k.grapes[grapeOf(k,gs[0])]?.c==='White'?'White':gs.length?'Red':'White'),matched:false}}
     if(!c.matched)c.name=fixGrapeWords(k,c.name).replace(/^[^A-Za-z0-9À-ÿ]+/,'').trim();c.vintage=ln.vintage;c.glass=ln.glass;c.bottle=ln.bottle;c.p=profile(k,c);if(ln.cc==='D')c.p.v[4]=Math.max(c.p.v[4],4);out.push(c)});
   return out}
@@ -903,13 +909,15 @@ function lwLines(lines){return new Promise(res=>{const seq=++LW.lseq;LW.lres[seq
 // Photo -> text with Tesseract (open-source OCR, runs on the phone; files are bundled with the app)
 let OCR=null;
 async function ocrFile(file){SM.st='work';SM.err='';SM.picks=[];SM.msg='Opening the photo';SM.img=URL.createObjectURL(file);render(true);
-  try{const bmp=await createImageBitmap(file);const s=Math.min(1,2200/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+  try{const bmp=await createImageBitmap(file);const s=Math.min(2,3200/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
     const cx=cv.getContext('2d');cx.filter='grayscale(1) contrast(1.35)';cx.drawImage(bmp,0,0,cv.width,cv.height);
     if(!window.Tesseract){SM.msg='Getting the reader ready';smPaint();await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='ocr/tesseract.min.js';sc.onload=res;sc.onerror=()=>rej(new Error('Reading photos works in the installed app. Here, type or paste the list instead'));document.head.appendChild(sc)})}
     if(!OCR){const base=new URL('ocr/',location.href).href;
       OCR=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base+'core',langPath:base+'lang',gzip:true,logger:m=>{if(m.status==='recognizing text'){SM.msg=`Reading the list · ${Math.round(m.progress*100)}%`;smPaint()}else if(/load/.test(m.status)){SM.msg='Getting the reader ready';smPaint()}}})}
     SM.msg='Reading the list';smPaint();
-    const {data}=await OCR.recognize(cv);SM.text=data.text||'';await smRun(SM.text)}
+    const {data}=await OCR.recognize(cv,{},{text:true,blocks:true});
+    const lines=[];for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)lines.push({t:l.text,b:l.bbox,w:l.words.map(w=>({t:w.text,b:w.bbox}))});
+    await smRunOCR({lines,W:cv.width,H:cv.height})}
   catch(e){SM.st='error';SM.err=String(e&&e.message||e);render(true)}}
 const SAMPLE=`SNACKS
 Marinated olives, orange zest 7
@@ -960,6 +968,80 @@ V.somm=()=>{const n=S.wines.length,start=SM.st==='idle'||SM.st==='error';let bod
     ${SM.typing?`<textarea id="smtxt" class="dnotes" rows="6" placeholder="One wine per line, e.g. 2019 Vajra Barolo Albe 95">${esc(SM.text)}</textarea><button class="btn" data-a="smgo">Find my wines</button>`:''}</div>
     <button class="lnk smex" data-a="smsample">See an example</button>`:''}
   ${body}<div style="height:24px"></div>`};
+
+// ---- Layout: rebuild the reader's words into one line per wine ----
+// The reader returns words with boxes. Menus put wines in columns and spread one wine over two or three lines
+// (name and price, then producer and vintage). This splits columns at gutters, then joins the lines of each wine.
+const HEADWORDS=new Set('red reds white whites rose roses rosato rosati rosado rosso rossi bianco bianchi blanco blanc blancs rouge rouges tinto sparkling spumanti spumante bollicine bubbles orange skin contact macerated wine wines vino vini vins by the glass glasses bottle bottles and & of list half chilled light medium full bodied crisp refreshing italian french spanish american domestic imported natural house our pink champagne champagnes dessert sweet fortified lighter fuller reserve cellar selections selection pours carafe quartino wine-by-the-glass'.split(' '));
+function priceTok(raw){const s=raw.replace(/[,;:)\]]+$/,'').replace(/^[(\[]+/,'');if(/%|oz\b|ml\b|cl\b|yr/i.test(s))return false;
+  const m=s.match(/^[$€£]?(\d{1,4})(?:[.,]\d{2})?(?:\/(?:glass|gl|gls|bottle|btl))?$/i);if(!m)return /^[$€£]?\d{1,4}\/[$€£]?\d{1,4}$/.test(s);
+  const n=+m[1];return !(n>=1950&&n<=2039&&m[1].length===4)}
+const isPriceOnly=ws=>ws.length>0&&ws.some(w=>priceTok(w.t))&&ws.every(w=>priceTok(w.t)||/^(\/|\||gl|btl|glass|bottle|bt|mp|\$)$/i.test(w.t.replace(/[.:]$/,'')));
+const hasPriceW=ws=>ws.some(w=>priceTok(w.t));
+function looksHeading(text){const f=fold(text).replace(/[^a-z& ]+/g,' ').replace(/\s+/g,' ').trim();if(/^(daily|daly|dally) selection|^ask (your|our) server|^(rotating|seasonal) selection/.test(f)&&!/\d{2}/.test(text))return true;if(!f||(text.match(/\d/g)||[]).length>1)return false;
+  const ws=f.split(' ').filter(w=>w.length>1||w==='&');if(!ws.length||ws.length>6)return false;
+  const unk=ws.filter(w=>!HEADWORDS.has(w));if(!unk.length||(ws.length>=3&&unk.length===1&&unk[0].length<=3))return true;
+  return NONWINE_H.test(f)||GLASS_H.test(f)||BOTTLE_H.test(f)||Object.values(HEAD).some(r=>r.test(f))||!!REGIONS[text.trim().replace(/^\w/,c=>c.toUpperCase())]}
+function smLayout(o){const W=o.W||1000,med=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[s.length>>1]:0};
+  // 1. each reader line -> segments at wide gaps; a price-only bit stays with the text on its left
+  const L=[];for(const ln of o.lines){const all=(ln.w||[]).filter(w=>w.b&&w.t.trim());if(!all.some(w=>/[A-Za-z0-9]/.test(w.t)))continue;all.sort((a,b)=>a.b.x0-b.b.x0);
+    const h=med(all.filter(w=>/[A-Za-z0-9]/.test(w.t)).map(w=>w.b.y1-w.b.y0))||10,T=Math.max(2.4*h,.03*W);let segs=[[all[0]]];
+    // leader dots count as text when measuring gaps, so a price after dots stays on its line
+    for(let i=1;i<all.length;i++){if(all[i].b.x0-all[i-1].b.x1>T)segs.push([all[i]]);else segs.at(-1).push(all[i])}
+    segs=segs.map(s=>s.filter(w=>/[A-Za-z0-9$€£]/.test(w.t))).filter(s=>s.length);if(!segs.length)continue;
+    for(let i=1;i<segs.length;i++){const A=segs[i-1],B=segs[i],gap=B[0].b.x0-A.at(-1).b.x1;
+      if((isPriceOnly(B)&&!isPriceOnly(A)&&gap<.35*W)||B.map(w=>w.t).join('').replace(/[^A-Za-z0-9]/g,'').length<2){A.push(...B);segs.splice(i,1);i--}}
+    L.push(segs.map(s=>mkSeg(s,h)))}
+  // 2. stack segments into columns: each links to the best-overlapping segment just below it
+  let S=L.flat();chainUp(S,W);
+  // 3. a table (names | grape | region | price) is one wine per row: join cells when the left column has no prices and the right one does
+  const cr=new Map();for(const s of S){const c=cr.get(s.ch)||{n:0,p:0};c.n++;c.p+=s.p?1:0;cr.set(s.ch,c)}const ratio=s=>{const c=cr.get(s.ch);return c.p/c.n};
+  let merged=false;for(const segs of L){for(let i=segs.length-1;i>0;i--){const A=segs[i-1],B=segs[i];if(ratio(A)<.1&&(B.r??ratio(B))>.5&&!A.p){const m=mkSeg([...A.ws,...B.ws],A.h);m.r=Math.max(B.r??0,ratio(B));m.ch=A.ch;segs.splice(i-1,2,m);merged=true}}}
+  if(merged){S=L.flat();chainUp(S,W)}
+  // 4. order columns left to right, top to bottom; inside each, join the lines of one wine
+  const chains={};for(const s of S)(chains[s.ch]=chains[s.ch]||[]).push(s);
+  const list=Object.values(chains).map(c=>c.sort((a,b)=>a.y0-b.y0));for(const c of list){c.bin=Math.floor(med(c.map(s=>s.xc))/(.2*W));c.top=c[0].y0}
+  list.sort((a,b)=>a.bin-b.bin||a.top-b.top);
+  const outL=[];let bin=null;
+  for(const rows of list){if(bin!==null&&rows.bin!==bin)outL.push('@@');bin=rows.bin;
+    for(const r of rows)r.hd=!r.p&&looksHeading(r.t);
+    // sections between headings; a section where prices sit on their own lines lists each wine as text first, prices last
+    let s0=0;while(s0<rows.length){let s1=s0;while(s1<rows.length&&!rows[s1].hd)s1++;const sec=rows.slice(s0,s1);
+      const trailer=sec.length>1&&sec.filter(r=>r.po).length>=.25*sec.length;let i=0,pend=null;
+      const flush=()=>{if(pend){outL.push(pend.t);pend=null}};
+      while(i<sec.length){const r=sec[i];
+        if(trailer){if(r.po){outL.push((pend?pend.t+' ':'')+r.t);pend=null;i++;continue}
+          if(pend&&(r.y0-pend.y1<1.8*Math.max(pend.h,r.h))&&!r.p&&pend.n<4){pend.t+=' '+r.t;pend.y1=r.y1;pend.n++;i++;continue}
+          flush();if(r.p){outL.push(r.t);i++;continue}pend={t:r.t,y1:r.y1,h:r.h,n:1};i++;continue}
+        if(!r.p){// an unpriced line: hold it; a vintage-led priced line right below takes it as its name
+          const pv=sec[i-1];flush();pend={t:r.t,y1:r.y1,h:r.h,x0:r.x0,xc:r.xc,fresh:!pv||r.y0-pv.y1>1.6*Math.max(pv.h,r.h)};i++;continue}
+        let txt=r.t;if(pend&&pend.fresh&&/^\W*(19[5-9]\d|20[0-3]\d|nv)\b/i.test(r.t)&&r.y0-pend.y1<1.6*Math.max(pend.h,r.h)){txt=pend.t+' '+txt;pend=null}else flush();
+        let prev=r,k=i+1,n=0;while(k<sec.length&&n<3){const q=sec[k];const near=q.y0-prev.y1<1.6*Math.max(r.h,q.h),aligned=Math.abs(q.x0-r.x0)<.05*W||Math.abs(q.xc-r.xc)<.05*W||q.h<r.h*.85;
+          if(q.po&&near){txt+=' '+q.t;prev=q;k++;continue}
+          if(q.p||!near||!aligned)break;txt+=' '+q.t;prev=q;k++;n++}
+        outL.push(txt);i=k}
+      flush();if(s1<rows.length)outL.push(rows[s1].t);s0=s1+1}}
+  return outL.join('\n')}
+function mkSeg(ws,h){const x0=Math.min(...ws.map(w=>w.b.x0)),x1=Math.max(...ws.map(w=>w.b.x1)),y0=Math.min(...ws.map(w=>w.b.y0)),y1=Math.max(...ws.map(w=>w.b.y1));
+  return {ws,t:ws.map(w=>w.t).join(' '),x0,x1,xc:(x0+x1)/2,y0,y1,h,p:hasPriceW(ws),po:isPriceOnly(ws)}}
+function chainUp(S,W){S.sort((a,b)=>a.y0-b.y0);S.forEach((s,i)=>{s.ch=i;s.dn=null;s.up=null});
+  for(const s of S){let best=null,bs=0;for(const t of S){if(t.y0<=s.y0+s.h*.5||t.up)continue;const gap=t.y0-s.y1;if(gap>1.8*Math.max(s.h,t.h))continue;
+      const ov=Math.min(s.x1,t.x1)-Math.max(s.x0,t.x0),mw=Math.min(s.x1-s.x0,t.x1-t.x0);
+      const ok=ov>=.4*mw||Math.abs(s.x0-t.x0)<.03*W||Math.abs(s.xc-t.xc)<.03*W;if(!ok)continue;
+      const sc=ov/Math.max(1,mw)-gap/(4*Math.max(s.h,t.h));if(!best||sc>bs){best=t;bs=sc}}
+    if(best){s.dn=best;best.up=s}}
+  for(const s of S)if(!s.up){let c=s;const id=s.ch;while(c){c.ch=id;c=c.dn}}}
+async function smRunOCR(o){SM.text=smLayout(o);return smRun(SM.text)}
+// test hook for the menu benchmark (only with ?egtest in the address)
+if(/[?&]egtest\b/.test(location.search))window.__eg={SM,smRun,smRunOCR,smLayout,smLoad,smParse,
+  async ocr(url,o={}){const bmp=await createImageBitmap(await (await fetch(url)).blob());const M=o.max||2200,s=Math.min(o.up||1,M/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+    const cx=cv.getContext('2d');cx.filter=o.filter||'grayscale(1) contrast(1.35)';cx.drawImage(bmp,0,0,cv.width,cv.height);
+    if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='ocr/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+    if(!OCR){const base=new URL('ocr/',location.href).href;OCR=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base+'core',langPath:base+(o.lang||'lang'),gzip:true})}
+    if(o.psm)await OCR.setParameters({tessedit_pageseg_mode:String(o.psm)});
+    const {data}=await OCR.recognize(cv,{},{text:true,blocks:true});
+    const lines=[];for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)lines.push({t:l.text.replace(/\n$/,''),b:l.bbox,c:Math.round(l.confidence),w:l.words.map(w=>({t:w.text,b:w.bbox,c:Math.round(w.confidence)}))});
+    return {text:data.text,lines,W:cv.width,H:cv.height}}};
 
 /* ---------- routing ---------- */
 const MAIN={feed:'feed',lists:'lists',country:'lists',region:'lists',somm:'somm',profile:'profile'};
