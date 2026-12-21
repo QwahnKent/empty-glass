@@ -314,6 +314,56 @@ details.small .list{border-top:1px solid var(--line)}
 .fwith .i{color:var(--ink-3)}
 .fnote{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
 .fnote b{font-weight:600}
+.wrt{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;min-width:0;cursor:pointer}
+.wnote{margin:6px 0 0;font-size:14px;line-height:1.35;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wadd{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--acc-ink);margin-top:6px}
+.wt-h{padding:8px 20px 4px}.wt-h .nm{font:600 20px/1.2 var(--name)}
+.wsh{font-size:15px;font-weight:600;margin:24px 20px 8px}.btn.quiet.wrm{color:#E5484D}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
+.ta{display:block;width:100%;min-height:112px;border:0;background:transparent;font:inherit;font-size:17px;line-height:1.4;color:var(--ink);resize:none;padding:12px 16px}.ta:focus{outline:none}.ta::placeholder{color:var(--ink-3)}
+.srow{min-height:48px}.srow .sl{font-size:17px}.ssub{font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.3}
+.sval{font-size:17px;color:var(--ink-2);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scol{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 16px}.scol .segc{display:flex}.scol .segc button{flex:1;padding:0 4px;font-size:13px}
+.inset .srow+.srow,.inset .srow+.scol,.inset .scol+.srow{border-top:.5px solid var(--line)}
+.sdanger .sl{color:#E5484D}
+.sacct{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-top:8px}.sacct b{display:block;font-size:17px}.sacct small{font-size:13px;color:var(--ink-2)}
+.delask{padding:16px}.delask b{font-size:17px}.delask p{font-size:15px;color:var(--ink-2);margin:4px 0 0}.delask .smalt{margin-top:16px}.btn.sdel{background:#E5484D}
+.ver{text-align:center;font-size:13px;color:var(--ink-3);margin:24px 0 8px}
+.band-row .sp{flex:1}
+/* sign-up */
+.su{position:absolute;inset:0;z-index:2;background:var(--ground);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 calc(env(safe-area-inset-bottom,0px) + 16px)}
+.su-dark{animation:sufade .3s var(--ease)}
+@keyframes sufade{from{opacity:0}to{opacity:1}}
+.su-dark{background:#120C0E;color:#F7F0F2;justify-content:space-between}
+.su-dark{overflow-y:auto}.su-hero{padding:16px 32px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.su-icon{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.su-h{font:400 44px/1 var(--display);letter-spacing:-.5px;margin:24px 0 0}
+.su-p{font-size:17px;line-height:1.45;color:rgba(247,240,242,.72);margin:16px 0 0;max-width:30ch}
+.su-acts{padding:0 24px 4px;display:flex;flex-direction:column;gap:10px}
+.su-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-size:17px;font-weight:600;border:0}
+.su-btn.apple{background:#fff;color:#000}.su-btn.line{background:transparent;color:#F7F0F2;border:1px solid rgba(247,240,242,.32)}
+.su-glyph{font-size:20px;line-height:1;margin-top:-3px}.su-g{width:20px;height:20px;border-radius:50%;background:#fff;color:#120C0E;font-size:13px;font-weight:700;display:grid;place-items:center}
+.su-login{color:#F7F0F2;font-weight:500;align-self:center}
+.su-fine{font-size:12px;line-height:1.4;color:rgba(247,240,242,.5);text-align:center;margin:0 8px}
+.su-nav{display:flex;align-items:center;justify-content:space-between;padding:0 8px;min-height:48px}
+.su-dots{display:flex;gap:6px}.su-dots i{width:24px;height:4px;border-radius:2px;background:var(--cell-2)}.su-dots i.on{background:var(--acc)}
+.su-body{flex:1;overflow-y:auto;padding:16px 0 24px}
+.su-t{font:600 30px/1.15 var(--name);letter-spacing:-.4px;margin:8px 24px 0}
+.su-s{font-size:15px;line-height:1.4;color:var(--ink-2);margin:8px 24px 0}
+.su-sub{font-size:15px;font-weight:600;margin:24px 24px 0}
+.su-form{background:var(--cell);border-radius:12px;margin:24px 16px 0}
+.su-f{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:52px}.su-f+.su-f{border-top:.5px solid var(--line)}
+.su-f span{width:88px;flex:none;font-size:17px}.su-f input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;color:var(--ink);min-height:44px;padding:0}.su-f input:focus{outline:none}.su-f input::placeholder{color:var(--ink-3)}
+.su-f .ib{margin-right:-8px;color:var(--ink-2)}.su-at{font-weight:400;color:var(--ink-2);margin-right:-6px;font-size:17px}
+.su-err{color:#E5484D;font-size:15px;margin:12px 24px 0}
+.su-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px 0}
+.su-opts{display:flex;flex-direction:column;gap:8px;margin:24px 16px 0}
+.su-opt{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:12px;text-align:left;background:var(--cell);border:1.5px solid transparent;border-radius:14px;padding:14px 16px;color:var(--ink)}
+.su-opt b{font-size:17px;font-weight:600}.su-opt small{grid-row:2;font-size:15px;color:var(--ink-2);margin-top:2px}
+.su-opt i{grid-row:1/3;grid-column:2;align-self:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff}
+.su-opt.on{border-color:var(--acc)}.su-opt.on i{background:var(--acc);border-color:var(--acc)}
+.su-recs{margin-top:16px}
+.su-foot{padding:0 16px}
 .sechd{font-size:13px;color:var(--ink-2);margin:0 32px 8px;font-weight:500}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.sk::after{animation:none!important;opacity:0}}
 @media(max-width:820px){.guide{display:none}}
@@ -390,7 +440,7 @@ const MAPS={Italy:{vb:[-4,-4,412,533],paths:Object.fromEntries(Object.entries(IT
  France:{vb:[0,64,325,296],paths:Object.fromEntries(Object.entries(FR_REGIONS).map(([n,o])=>[n,o.d])),outline:FR_OUTLINE},
  'United States':{vb:[14,8,412,226],paths:Object.fromEntries(Object.entries(US_REGIONS).map(([n,o])=>[n,US_STATES[o.s]])),base:Object.entries(US_STATES).filter(([k])=>!Object.values(US_REGIONS).some(o=>o.s===k)).map(([,d])=>d)}};
 Object.assign(MAPS,MAPS2);
-const IC={feed:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',heartF:'<path fill="currentColor" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',comment:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',plusc:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',bookmarkF:'<path fill="currentColor" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',chevL:'<path d="m15 18-6-6 6-6"/>',chevD:'<path d="m6 9 6 6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',share:'<path d="M12 2v13M8 6l4-4 4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',tick:'<path d="M20 6 9 17l-5-5"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',note:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 1 1 3 3L12 15l-4 1 1-4Z"/>',bottle:'<g transform="rotate(45 12 12)"><path d="M10.6 1.5h2.8M11 1.5v4.4c0 .9-2.6 1.9-2.6 4.3v10A1.6 1.6 0 0 0 10 21.8h4a1.6 1.6 0 0 0 1.6-1.6v-10c0-2.4-2.6-3.4-2.6-4.3V1.5"/><path d="M8.4 13.2h7.2M8.4 17.6h7.2"/></g>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/>',sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',filter:'<path d="M3 6h18M7 12h10M10 18h4"/>',map:'<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/>'};
+const IC={gear:'<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',feed:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',heartF:'<path fill="currentColor" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',comment:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',plusc:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',bookmarkF:'<path fill="currentColor" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',chevL:'<path d="m15 18-6-6 6-6"/>',chevD:'<path d="m6 9 6 6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',share:'<path d="M12 2v13M8 6l4-4 4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',tick:'<path d="M20 6 9 17l-5-5"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',note:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 1 1 3 3L12 15l-4 1 1-4Z"/>',bottle:'<g transform="rotate(45 12 12)"><path d="M10.6 1.5h2.8M11 1.5v4.4c0 .9-2.6 1.9-2.6 4.3v10A1.6 1.6 0 0 0 10 21.8h4a1.6 1.6 0 0 0 1.6-1.6v-10c0-2.4-2.6-3.4-2.6-4.3V1.5"/><path d="M8.4 13.2h7.2M8.4 17.6h7.2"/></g>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/>',sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',filter:'<path d="M3 6h18M7 12h10M10 18h4"/>',map:'<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/>'};
 const ic=(n,s=22,w=1.8)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 // score colour: continuous red (0) → amber (5) → green (10); darker for light ground, lighter for dark ground
 function mix(s,a,m,g){s=Math.max(0,Math.min(10,+s||0));let p,q,t;if(s<=5){p=a;q=m;t=s/5}else{p=m;q=g;t=(s-5)/5}return `rgb(${p.map((v,i)=>Math.round(v+(q[i]-v)*t)).join(',')})`}
@@ -454,6 +504,10 @@ applyTheme();setInterval(applyTheme,60000);document.addEventListener('visibility
 try{darkMQ.addEventListener('change',applyTheme)}catch(e){}
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.wines))S=seed();
+const APP_NAME='Empty Glass';
+const SET_DEF={audience:'followers',showWith:true,stealth:false,recs:true,analytics:true,nFollow:true,nLikes:true,nSaved:true,nEmail:false};
+S.settings=Object.assign({},SET_DEF,S.settings||{});
+for(const w of S.want)if(w.from==='Priya'&&w.name==='Willamette Valley Pinot Noir'&&w.note==null)w.note='Said it drinks like Burgundy for half the price. Bottle shop on 5th has it';
 {const demo={f1:[['Jordan'],'Chilled it slightly. Wild strawberry, pepper, so easy to drink'],f3:[['Alison','Marcus'],'Dark cherry and forest floor, silky finish']};for(const it of S.feed){const d=demo[it.id];if(d&&!it.notes&&!it.with){it.with=d[0];it.notes=d[1]}}}
 // earlier versions called the region Rhône
 for(const w of [...S.wines,...S.want,...S.feed.map(x=>x.w)])if(w&&w.country==='France'&&w.region==='Rhône')w.region='Côtes du Rhône';
@@ -502,7 +556,7 @@ function tasted(){const f=ui.f;let ws=S.wines.filter(w=>(!f.country||w.country==
   ${lsBar('Search your tasted wines')}
   <div class="list">${ws.length?ws.map((w,i)=>ui.sort==='score'?row(w,S.wines.filter(x=>x.score>w.score).length+1):row(w,null,` · ${fmtD(w.added)}`)).join(''):`<div class="empty">${ui.lq.trim()?`No tasted wines match “${esc(ui.lq.trim())}”`:'No wines match these filters'}</div>`}</div>`}
 function want(){if(!S.want.length)return `<div class="empty">Nothing saved yet. Tap the bookmark on a friend's wine to save it here</div>`;const ws=S.want.map((w,i)=>[w,i]).filter(([w])=>lmatch(w));
-  return `<div class="sortbar" style="padding-top:12px"><span class="count num">${ui.lq.trim()?`${ws.length} of ${S.want.length}`:S.want.length} saved</span>${lsBtn()}</div>${lsBar('Search Want to Try')}<div class="list">`+(ws.length?'':`<div class="empty">Nothing on Want to Try matches “${esc(ui.lq.trim())}”</div>`)+ws.map(([w,i])=>`<div class="row"><div class="rt"><div class="nm">${esc(w.name)}</div><div class="pv">${esc(w.producer)} · ${esc(w.vintage)}</div><div class="mt">${meta(w)}${w.from?` · from ${esc(w.from)}`:''}</div></div><button class="btn sm" data-a="rankwant" data-i="${i}">Rank it</button></div>`).join('')+'</div>'}
+  return `<div class="sortbar" style="padding-top:12px"><span class="count num">${ui.lq.trim()?`${ws.length} of ${S.want.length}`:S.want.length} saved</span>${lsBtn()}</div>${lsBar('Search Want to Try')}<div class="list">`+(ws.length?'':`<div class="empty">Nothing on Want to Try matches “${esc(ui.lq.trim())}”</div>`)+ws.map(([w,i])=>`<div class="row"><button class="rt wrt" data-a="wantopen" data-i="${i}" aria-label="${esc(w.name)}: who suggested it and notes"><div class="nm">${esc(w.name)}</div><div class="pv">${esc([w.producer,w.vintage].filter(Boolean).join(' · '))}</div><div class="mt">${meta(w)}</div>${w.from?`<div class="fwith">${ic('users',14)}Suggested by ${esc(w.from)}</div>`:''}${w.note?`<p class="wnote">${esc(w.note)}</p>`:''}${!w.from&&!w.note?`<div class="wadd">${ic('note',14)}Add who suggested it</div>`:''}</button><button class="btn sm" data-a="rankwant" data-i="${i}">Rank it</button></div>`).join('')+'</div>'}
 function recs(){const cards=[];const cs=cstats()[0],g=gstats()[0];const near=allRegions().filter(r=>r.n===1).sort((a,b)=>b.avg-a.avg)[0];
   const TIP={Nebbiolo:'Look for “Langhe Nebbiolo”: younger, cheaper bottles from the Barolo hills',Sangiovese:'“Rosso di Montalcino” is Brunello’s younger sibling at about half the price','Pinot Noir':'On Italian labels Pinot Noir is “Pinot Nero”; try one from Alto Adige','Cabernet Sauvignon':'Bolgheri reds from Toscana blend Cabernet and Merlot',Chardonnay:'Chablis is unoaked Chardonnay from northern Bourgogne'};
   if(cs)cards.push(['Your top country',`${cs.k} · ${f1(cs.avg)} across ${cs.n} wines`,`Next: a region there you haven't tried, like ${(REGIONS[cs.k]||[]).find(r=>!rstats(cs.k)[r])||'one of its classics'}`]);
@@ -534,13 +588,12 @@ V.region=()=>{const {country:c,region:r}=ui.p,ws=S.wines.filter(w=>w.country===c
   <div class="list">${ws.map((w,i)=>row(w,i+1)).join('')}</div>`};
 V.profile=()=>{const cs=cstats(),gs=gstats().slice(0,3),rs=allRegions().filter(x=>x.n>=2).sort((a,b)=>b.avg-a.avg).slice(0,3);
   const top=(arr,label)=>`<h2 class="sec-h">${label}</h2><div class="inset">${arr.map((x,i)=>`<div class="row"><span class="rank">${i+1}</span><div class="rt"><div class="nm" style="font-weight:500">${esc(x.region||x.k)}</div><div class="mt num">${x.n} wine${x.n===1?'':'s'}${x.region?` · ${esc(x.country)}`:''}</div></div>${sc(x.avg)}</div>`).join('')||'<div class="empty">Rank a few wines to see this</div>'}</div>`;
-  return `<header class="band"><div class="band-row"><h1 class="lt">Profile</h1><button class="ib" data-a="toast" data-v="Sharing profiles is coming soon" aria-label="Share profile">${ic('share',22)}</button></div>
-  <div class="pid"><span class="av">Q</span><div><b>Qwahn Kent</b><small>@ABoogie · since Dec 2026</small></div></div>
+  return `<header class="band"><div class="band-row"><h1 class="lt">Profile</h1><span class="sp"></span><button class="ib" data-a="toast" data-v="Sharing profiles is coming soon" aria-label="Share profile">${ic('share',22)}</button><button class="ib" data-a="settings" aria-label="Settings">${ic('gear',22)}</button></div>
+  <div class="pid"><span class="av">${esc(((S.account&&S.account.name)||'Q').trim()[0])}</span><div><b>${esc((S.account&&S.account.name)||'Qwahn Kent')}</b><small>@${esc((S.account&&S.account.username)||'aboogie')} · since ${new Date((S.account&&S.account.since)||Date.now()).toLocaleDateString('en-US',{month:'short',year:'numeric'})}</small></div></div>
   <div class="stats"><div><b class="num">26</b><small>Followers</small></div><div><b class="num">27</b><small>Following</small></div><div><b class="num">${S.wines.length}</b><small>Tasted</small></div><div><b class="num">${cs.length}</b><small>Countries</small></div></div></header>
   <div style="height:16px"></div><div class="inset">${[['check','Tasted',S.wines.length,'tasted'],['bookmark','Want to Try',S.want.length,'want'],['map','Maps','','maps']].map(([i,l,n,t])=>`<button class="row" data-a="lt" data-v="${t}" data-go="1">${ic(i,22)}<div class="rt nm" style="font-weight:400">${l}</div><span class="count num">${n}</span>${ic('chevR',16,2)}</button>`).join('')}</div>
   ${top(cs.slice(0,3),'Countries you score highest')}${top(gs,'Grapes you score highest')}${top(rs,'Regions you score highest')}
-  <h2 class="sec-h">Appearance</h2><div class="appear"><div class="segc" role="group" aria-label="Appearance">${Object.entries(APPEAR).map(([k,l])=>`<button class="${appear===k?'on':''}" aria-pressed="${appear===k}" data-a="appear" data-v="${k}">${l}</button>`).join('')}</div><p class="ffoot" style="margin:8px 4px 0">${appear==='auto'?'Light from 7 am to 7 pm, dark the rest of the time':appear==='system'?'Follows your iPhone’s Light or Dark setting':'Always '+APPEAR[appear].toLowerCase()}</p></div>
-  <div style="padding:24px 16px 32px"><button class="lnk" data-a="reset">Reset demo data</button></div>`};
+  <div style="padding:24px 16px 32px"><button class="btn quiet" data-a="settings">${ic('gear',18)}<span style="margin-left:8px">Settings</span></button></div>`};
 
 /* ---------- add + rank flow (sheet, then Beli-style card stack) ---------- */
 const RX=[['love','I loved it',[95,174,134],[154,205,180]],['fine','It was fine',[214,170,58],[246,223,160]],['nope',"Didn't love it",[214,112,120],[240,179,179]]];
@@ -584,6 +637,7 @@ function resultCard(){const {w,before,cmp}=ui.res,cw=S.wines.filter(x=>x.country
 function layer(){const L=$('#layer'),f=ui.flow;if(!f){L.classList.remove('on');setTimeout(()=>{if(!ui.flow)L.innerHTML=''},300);return}
   if(f==='form'){L.innerHTML=formHTML();lwPaint();requestAnimationFrame(()=>L.classList.add('on'));return}
   if(f==='menu'){return}
+  if(f==='want'||f==='settings'||f==='signup'){L.innerHTML=f==='want'?wantSheet():f==='settings'?settingsSheet():suSheet();requestAnimationFrame(()=>L.classList.add('on'));return}
   const stack=f==='react'?topCards(null):f==='details'?topCards(ui.reaction)+detailsCard():f==='compare'?topCards(ui.reaction)+compareCard():resultCard();
   L.innerHTML=`<div class="scrim"></div><div class="stack" role="dialog" aria-modal="true" aria-label="Rank this wine">${stack}</div>`;L.classList.add('on');
 }
@@ -1058,6 +1112,66 @@ function placePins(){const box=$('#pins');if(!box)return;const w=box.parentEleme
 function fmenu(k){const f=ui.f,L=$('#layer');const vals=[...new Set(S.wines.filter(w=>(k==='country'||!f.country||w.country===f.country)&&(k==='region'||!f.region||w.region===f.region)&&(k==='grape'||!f.grape||w.grape===f.grape)).map(w=>w[k]))].sort();
   ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="menu" role="menu"><h4>${{country:'Country',region:'Region',grape:'Grape'}[k]}</h4><div class="list">${vals.map(v=>`<button class="row" role="menuitem" data-a="setf" data-k="${k}" data-v="${esc(v)}"><div class="rt">${esc(v)}</div><span class="count num">${S.wines.filter(w=>w[k]===v).length}</span></button>`).join('')}</div></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
 function sortMenu(){const L=$('#layer');ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="asheet" role="dialog" aria-label="Sort list by"><div class="grp"><h4>Sort list by</h4>${Object.entries(SORTS).map(([k,l])=>`<button class="${ui.sort===k?'on':''}" data-a="sort" data-v="${k}" aria-pressed="${ui.sort===k}">${l}${ui.sort===k?ic('tick',18,2.4):''}</button>`).join('')}</div><button class="cx" data-a="closemenu">Cancel</button></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
+function wantSheet(){const w=S.want[ui.wi];if(!w)return '';const from=ui.wd.from;
+  return `<div class="scrim" data-a="closemenu"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Want to Try notes"><div class="grab"></div>
+  <div class="snav"><button class="lnk" data-a="closemenu" style="text-align:left">Cancel</button><b>Want to Try</b><button class="lnk" data-a="wantsave" style="text-align:right;font-weight:600">Save</button></div>
+  <div class="sbody"><div class="wt-h"><div class="nm">${esc(w.name)}</div><div class="pv">${esc([w.producer,w.vintage].filter(Boolean).join(' · '))}</div><div class="mt">${meta(w)}</div></div>
+  <h3 class="wsh">Who suggested it?</h3>
+  <div class="form"><div class="fld"><input id="wfrom" value="${esc(from)}" placeholder="A friend, a sommelier, a shop" autocomplete="off" aria-label="Who suggested it" style="text-align:left"></div></div>
+  <div class="wchips" role="group" aria-label="Pick a friend">${FRIENDS.map(f=>`<button class="chip${from===f?' on':''}" data-a="wfrom" data-v="${esc(f)}" aria-pressed="${from===f}">${esc(f)}</button>`).join('')}</div>
+  <h3 class="wsh">Notes</h3>
+  <div class="form"><textarea id="wnote" class="ta" rows="4" placeholder="Why they liked it, where to buy it, what to eat with it" aria-label="Notes">${esc(ui.wd.note)}</textarea></div>
+  <div style="padding:32px 16px 8px"><button class="btn quiet wrm" data-a="wantrm">Remove from Want to Try</button></div></div></div>`}
+const fmtBday=v=>{if(!v)return '';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const ageOf=v=>{const [y,m,d]=v.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a};
+// ---------- settings ----------
+function settingsSheet(){const s=S.settings,a=S.account||{};
+  const tog=(k,l,sub)=>`<div class="row srow"><div class="rt"><div class="sl">${l}</div>${sub?`<div class="ssub">${sub}</div>`:''}</div><button class="sw${s[k]?' on':''}" role="switch" aria-checked="${!!s[k]}" aria-label="${esc(l)}" data-a="settog" data-k="${k}"></button></div>`;
+  const nav=(l,v,act,cls='')=>`<button class="row srow ${cls}" data-a="${act}"><div class="rt sl">${l}</div>${v?`<span class="sval">${esc(v)}</span>`:''}${ic('chevR',16,2)}</button>`;
+  const grp=(h,body,foot)=>`<h2 class="sec-h">${h}</h2><div class="inset">${body}</div>${foot?`<p class="ffoot">${foot}</p>`:''}`;
+  const seg=(act,cur,opts,label)=>`<div class="segc" role="group" aria-label="${label}">${opts.map(([k,l])=>`<button class="${cur===k?'on':''}" aria-pressed="${cur===k}" data-a="${act}" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return `<div class="scrim" data-a="closemenu"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Settings"><div class="grab"></div>
+  <div class="snav"><span></span><b>Settings</b><button class="lnk" data-a="closemenu" style="text-align:right;font-weight:600">Done</button></div>
+  <div class="sbody">
+  <div class="inset sacct"><span class="av">${esc((a.name||'?').trim()[0]||'?')}</span><div class="rt"><b>${esc(a.name||'Not signed in')}</b><small>${a.username?'@'+esc(a.username):''}${a.method?` · ${esc(a.method)}`:''}</small></div></div>
+  ${grp('Account',nav('Name',a.name||'Add','setsoon')+nav('Username',a.username?'@'+a.username:'Add','setsoon')+nav('Email',a.email||'Not set','setsoon')+nav('Birthday',a.birthday?fmtBday(a.birthday):'Not set','setsoon')+nav('Password and sign-in',a.method||'','setsoon'))}
+  ${grp('Privacy',`<div class="srow scol"><div class="sl">Who can see your rankings</div>${seg('setaud',s.audience,[['everyone','Everyone'],['followers','Followers'],['me','Only me']],'Who can see your rankings')}</div>`+tog('showWith','Show who you drank with','People you tag see it either way')+tog('stealth','Keep new rankings off the feed','You can still choose for each wine')+nav('Blocked accounts','','setsoon'),s.audience==='me'?'Only you can see your lists. Friends can’t follow you':s.audience==='followers'?'New followers need your OK before they see your lists':'Anyone on '+APP_NAME+' can see your lists and rankings')}
+  ${grp('Notifications',tog('nFollow','New followers')+tog('nLikes','Likes and comments')+tog('nSaved','A friend ranks a wine you saved')+tog('nEmail','Email updates'))}
+  ${grp('Your data',tog('recs','Personalized recommendations','Uses your rankings for Sommelier picks and Recs. Off means general picks only')+tog('analytics','Share usage data','Crash reports and feature use, never your rankings')+nav('Download your data','','setexport'),'Your data stays tied to your account. Download it any time')}
+  ${grp('Appearance',`<div class="srow scol">${seg('appear',appear,Object.entries(APPEAR),'Appearance')}<div class="ssub">${appear==='auto'?'Light from 7 am to 7 pm, dark the rest of the time':appear==='system'?'Follows your iPhone’s Light or Dark setting':'Always '+APPEAR[appear].toLowerCase()}</div></div>`)}
+  ${grp('Support',nav('Help','','setsoon')+nav('Send feedback','','setsoon')+nav('Rate '+APP_NAME,'','setsoon'))}
+  ${grp('Legal',nav('Terms of Service','','setsoon')+nav('Privacy Policy','','setsoon')+nav('Licenses','','setsoon'),'Please drink responsibly')}
+  <div class="inset" style="margin-top:32px"><button class="row srow sdanger" data-a="signout"><div class="rt sl">Sign out</div></button></div>
+  <div class="inset" style="margin-top:16px">${ui.delAsk?`<div class="delask"><b>Delete your account?</b><p>Your rankings, lists, notes and followers are erased. This can’t be undone</p><div class="smalt"><button class="btn quiet" data-a="setdelno">Cancel</button><button class="btn sdel" data-a="setdelok">Delete account</button></div></div>`:`<button class="row srow sdanger" data-a="setdel"><div class="rt sl">Delete account</div></button>`}</div>
+  <h2 class="sec-h">Prototype</h2><div class="inset">${nav('Preview sign-up','','signup')}<button class="row srow" data-a="reset"><div class="rt sl">Reset demo data</div></button></div>
+  <p class="ver">${APP_NAME} · prototype</p></div></div>`}
+function relayer(){const b=$('#layer .sbody'),y=b?b.scrollTop:0;layer();const n=$('#layer .sbody');if(n)n.scrollTop=y}
+// ---------- sign-up ----------
+const SU_STEPS=['email','about','taste','privacy'];
+function suSheet(){const u=ui.su,st=u.step,di=SU_STEPS.indexOf(st);
+  const nav=`<div class="su-nav"><button class="ib" data-a="suback" aria-label="Back">${ic('chevL',24)}</button><div class="su-dots" aria-label="Step ${di+1} of ${SU_STEPS.length}">${SU_STEPS.map((x,i)=>`<i class="${i<=di?'on':''}"></i>`).join('')}</div>${st==='taste'?`<button class="lnk" data-a="sunext">Skip</button>`:'<span style="width:44px"></span>'}</div>`;
+  const fld=(id,l,v,type,ph,at='')=>`<label class="su-f"><span>${l}</span><input id="su-${id}" type="${type}" value="${esc(v||'')}" placeholder="${esc(ph)}" ${at}></label>`;
+  const err=u.err?`<p class="su-err" role="alert">${esc(u.err)}</p>`:'';
+  const chips=(key,opts)=>`<div class="su-chips">${opts.map(o=>{const on=(u[key]||[]).includes(o);return `<button class="chip${on?' on':''}" aria-pressed="${on}" data-a="suchip" data-k="${key}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`;
+  let body='';
+  if(st==='welcome')return `<div class="su su-dark" role="dialog" aria-modal="true" aria-label="Welcome to ${APP_NAME}">
+    <div class="su-hero"><img src="icon-512.png" alt="" class="su-icon"><h1 class="su-h">Rank every glass</h1><p class="su-p">Compare each wine with ones you’ve had. Your list puts itself in order, and the Sommelier learns what you like</p></div>
+    <div class="su-acts"><button class="su-btn apple" data-a="suapple">Continue with Apple</button><button class="su-btn line" data-a="sugoogle"><span class="su-g" aria-hidden="true">G</span>Continue with Google</button><button class="su-btn line" data-a="suemail">${ic('mail',20)}Sign up with email</button>
+    <button class="lnk su-login" data-a="sulogin">I already have an account</button><p class="su-fine">By continuing you agree to the Terms of Service and Privacy Policy. ${APP_NAME} is for people of legal drinking age</p></div></div>`;
+  if(st==='email')body=`<h2 class="su-t">Create your account</h2><div class="su-form">${fld('email','Email',u.email,'email','you@example.com','autocomplete="email" inputmode="email" autocapitalize="off"')}<label class="su-f"><span>Password</span><input id="su-pw" type="${u.show?'text':'password'}" value="${esc(u.pw||'')}" placeholder="8 or more characters" autocomplete="new-password"><button class="ib" data-a="supw" aria-label="${u.show?'Hide':'Show'} password" aria-pressed="${!!u.show}">${ic('eye',20)}</button></label></div>${err}`;
+  if(st==='about')body=`<h2 class="su-t">About you</h2><p class="su-s">${u.method&&u.method!=='Email'?`Signed in with ${esc(u.method)}. `:''}This is how friends find you</p><div class="su-form">${fld('name','Name',u.name,'text','Your name','autocomplete="name"')}<label class="su-f"><span>Username</span><b class="su-at">@</b><input id="su-username" value="${esc(u.username||'')}" placeholder="yourname" autocomplete="username" autocapitalize="off" spellcheck="false"></label>${fld('birthday','Birthday',u.birthday,'date','')}</div><p class="su-s">Your birthday stays private. We ask to check you’re old enough to drink</p>${err}`;
+  if(st==='taste')body=`<h2 class="su-t">What do you drink?</h2><p class="su-s">Pick any. It shapes your first Sommelier picks</p>${chips('styles',['Red','White','Sparkling','Rosé','Orange','Dessert'])}<h3 class="su-sub">Favourite countries</h3>${chips('countries',['Italy','France','Spain','Portugal','Germany','United States','Australia','New Zealand'])}`;
+  if(st==='privacy')body=`<h2 class="su-t">Who sees your rankings?</h2><p class="su-s">You can change this any time in Settings</p><div class="su-opts" role="radiogroup" aria-label="Who sees your rankings">${[['everyone','Everyone','Anyone on '+APP_NAME+' can see your lists'],['followers','Followers','Only people you approve'],['me','Only me','A private wine journal']].map(([k,l,d])=>`<button class="su-opt${u.audience===k?' on':''}" role="radio" aria-checked="${u.audience===k}" data-a="suaud" data-v="${k}"><b>${l}</b><small>${d}</small><i aria-hidden="true">${u.audience===k?ic('tick',16,2.6):''}</i></button>`).join('')}</div>
+    <div class="inset su-recs"><div class="row srow"><div class="rt"><div class="sl">Personalized picks</div><div class="ssub">Use my rankings to suggest wines</div></div><button class="sw${u.recs?' on':''}" role="switch" aria-checked="${!!u.recs}" aria-label="Personalized picks" data-a="surecs"></button></div></div>`;
+  const cta=st==='privacy'?'Start ranking':'Continue';
+  return `<div class="su" role="dialog" aria-modal="true" aria-label="Sign up">${nav}<div class="su-body">${body}</div><div class="su-foot"><button class="btn" data-a="sunext" id="su-go">${cta}</button></div></div>`}
+function suCheck(){const u=ui.su;u.err='';
+  if(u.step==='email'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(u.email||''))return u.err='Enter a valid email',false;if((u.pw||'').length<8)return u.err='Use 8 or more characters for your password',false}
+  if(u.step==='about'){if(!(u.name||'').trim())return u.err='Add your name',false;if(!/^[a-z0-9_.]{3,20}$/.test(u.username||''))return u.err='Usernames use 3 to 20 lowercase letters, numbers, dots or underscores',false;
+    if(!u.birthday)return u.err='Add your birthday',false;if(ageOf(u.birthday)<21)return u.err='You need to be 21 or older to use '+APP_NAME,false}
+  return true}
+function suFinish(){const u=ui.su;S.account={name:u.name.trim(),username:u.username,email:u.email||'',method:u.method||'Email',birthday:u.birthday,since:Date.now(),styles:u.styles||[],countries:u.countries||[]};
+  S.settings.audience=u.audience;S.settings.recs=!!u.recs;save();ui.su=null;ui.flow=null;layer();render();toast(`Welcome, ${S.account.name.split(' ')[0]}`)}
 function wineMenu(w){const L=$('#layer');ui.flow='menu';L.innerHTML=`<div class="scrim" data-a="closemenu"></div><div class="menu" role="dialog" aria-label="${esc(w.name)}" style="padding:16px"><div style="display:flex;gap:12px;align-items:center"><div class="rt"><div class="nm">${esc(w.name)}</div><div class="pv">${esc(w.producer)} · ${esc(w.vintage)} · ${esc(w.style||'Red')}</div><div class="mt">${meta(w)} · tasted ${fmtD(w.added)}</div></div>${ring(w.score,w.id,56)}</div>${w.with&&w.with.length?`<div class="fwith" style="margin-top:12px">${ic('users',14)}with ${esc(w.with.join(', '))}</div>`:''}${w.notes?`<p class="fnote"><b>Notes:</b> ${esc(w.notes)}</p>`:''}<button class="btn quiet" data-a="rm" data-id="${esc(w.id)}" style="margin-top:16px">Remove from Tasted</button></div>`;requestAnimationFrame(()=>L.classList.add('on'))}
 const closeLayer=()=>{ui.flow=null;layer()};
 const findFeed=id=>S.feed.find(x=>x.id===id);
@@ -1069,8 +1183,31 @@ const A={
   fmenu:el=>fmenu(el.dataset.k),
   setf:el=>{ui.f[el.dataset.k]=el.dataset.v;closeLayer();render(true)},
   clr:el=>{ui.f[el.dataset.k]='';render(true)},
-  closemenu:closeLayer,
-  appear:el=>{appear=el.dataset.v;try{localStorage.setItem('eg-appearance',appear)}catch(e){}applyTheme();render(true)},
+  closemenu:()=>{ui.delAsk=false;closeLayer()},
+  wantopen:el=>{const i=+el.dataset.i,w=S.want[i];if(!w)return;ui.wi=i;ui.wd={from:w.from||'',note:w.note||''};ui.flow='want';layer()},
+  wfrom:el=>{const v=el.dataset.v;ui.wd.from=ui.wd.from===v?'':v;const inp=$('#wfrom');if(inp)inp.value=ui.wd.from;for(const b of el.parentElement.children){const on=b.dataset.v===ui.wd.from;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}},
+  wantsave:()=>{const w=S.want[ui.wi];if(w){w.from=ui.wd.from.trim();w.note=ui.wd.note.trim();save()}closeLayer();render(true);toast('Saved')},
+  wantrm:()=>{S.want.splice(ui.wi,1);save();closeLayer();render(true);toast('Removed from Want to Try')},
+  settings:()=>{ui.delAsk=false;ui.flow='settings';layer()},
+  settog:el=>{const k=el.dataset.k;S.settings[k]=!S.settings[k];save();el.classList.toggle('on',S.settings[k]);el.setAttribute('aria-checked',S.settings[k])},
+  setaud:el=>{S.settings.audience=el.dataset.v;save();relayer()},
+  setsoon:()=>toast('This opens once accounts are live'),
+  setexport:()=>{const blob=new Blob([JSON.stringify({account:S.account,settings:S.settings,tasted:S.wines,wantToTry:S.want},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='empty-glass-data.json';document.body.appendChild(a);a.click();a.remove();toast('Your data is downloading')},
+  setdel:()=>{ui.delAsk=true;relayer()},setdelno:()=>{ui.delAsk=false;relayer()},
+  setdelok:()=>{ui.delAsk=false;S=seed();ensureOrder();S.settings=Object.assign({},SET_DEF);S.account=null;save();R=null;ui.su={step:'welcome',audience:'followers',recs:true};ui.flow='signup';layer();render()},
+  signout:()=>{S.account=null;save();ui.su={step:'welcome',audience:'followers',recs:true};ui.flow='signup';layer()},
+  signup:()=>{ui.su={step:'welcome',audience:S.settings.audience,recs:S.settings.recs};ui.flow='signup';layer()},
+  suapple:()=>{Object.assign(ui.su,{method:'Apple',email:'Hidden with Hide My Email',step:'about',err:''});layer()},
+  sugoogle:()=>{Object.assign(ui.su,{method:'Google',step:'about',err:''});layer()},
+  suemail:()=>{Object.assign(ui.su,{method:'Email',step:'email',err:''});layer();setTimeout(()=>{const n=$('#su-email');if(n)n.focus()},350)},
+  sulogin:()=>{if(!S.account)S.account={name:'Qwahn Kent',username:'aboogie',email:'',method:'Email',since:Date.now()};save();ui.su=null;ui.flow=null;layer();render();toast('Logged in')},
+  supw:el=>{ui.su.show=!ui.su.show;const i=$('#su-pw');if(i)i.type=ui.su.show?'text':'password';el.setAttribute('aria-pressed',ui.su.show);el.setAttribute('aria-label',(ui.su.show?'Hide':'Show')+' password')},
+  suchip:el=>{const k=el.dataset.k,v=el.dataset.v,a=ui.su[k]=ui.su[k]||[];const i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v);const on=i<0;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)},
+  suaud:el=>{ui.su.audience=el.dataset.v;layer()},
+  surecs:el=>{ui.su.recs=!ui.su.recs;el.classList.toggle('on',ui.su.recs);el.setAttribute('aria-checked',ui.su.recs)},
+  suback:()=>{const u=ui.su,i=SU_STEPS.indexOf(u.step);u.err='';u.step=i<=0?'welcome':(u.step==='about'&&u.method!=='Email')?'welcome':SU_STEPS[i-1];layer()},
+  sunext:()=>{const u=ui.su;if(!suCheck()){layer();return}const i=SU_STEPS.indexOf(u.step);if(u.step==='privacy'){suFinish();return}u.step=SU_STEPS[i+1];layer()},
+  appear:el=>{appear=el.dataset.v;try{localStorage.setItem('eg-appearance',appear)}catch(e){}applyTheme();if(ui.flow==='settings')relayer();else render(true)},
   fsopen:()=>{ui.fs=!ui.fs;if(!ui.fs)ui.fq='';render();lwStart();const n=$('#fq');if(n)n.focus()},
   fsclose:()=>{ui.fs=false;ui.fq='';render()},
   fspick:el=>{const r=LW.res[+el.dataset.i];if(!r)return;startAdd();lwPick(r)},
@@ -1107,11 +1244,11 @@ const A={
   next:()=>startRank(ui.reaction),
   pick:el=>answer(el.dataset.v),
   undo:()=>undo(),
-  towant:()=>{const d=ui.draft;if(!S.want.some(x=>same(x,d)))S.want.unshift({name:d.name,producer:d.producer,vintage:d.vintage,country:d.country,region:d.region,grape:d.grape,style:d.style});save();ui.flow=null;layer();render(true);toast('Saved to Want to Try')},
+  towant:()=>{const d=ui.draft;if(!S.want.some(x=>same(x,d)))S.want.unshift({name:d.name,producer:d.producer,vintage:d.vintage,country:d.country,region:d.region,grape:d.grape,style:d.style});save();render(true);ui.wi=0;ui.wd={from:'',note:''};ui.flow='want';layer();toast('Saved to Want to Try')},
   done:()=>{ui.flow=null;layer();ui.lt='tasted';ui.sort='score';tab('lists')},
   again:()=>startAdd(),
   seeregion:()=>{const w=ui.res.w;ui.flow=null;layer();ui.lt='maps';tab('lists');go('country',{country:w.country})},
-  reset:()=>{S=seed();ensureOrder();save();ui.f={country:'',region:'',grape:''};R=null;ui.flow=null;layer();tab('feed');toast('Demo data reset')}
+  reset:()=>{const acc=S.account,set=S.settings;S=seed();S.account=acc;S.settings=set;ensureOrder();save();ui.f={country:'',region:'',grape:''};R=null;ui.flow=null;layer();tab('feed');toast('Demo data reset')}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(fn){e.preventDefault();fn(el)}});
 document.addEventListener('change',e=>{const t=e.target;
@@ -1120,7 +1257,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='dpick'&&t.value){const [y,m,d]=t.value.split('-').map(Number),ts=new Date(y,m-1,d,12).getTime();if(ts<=Date.now()+DAY){ui.det.custom=true;ui.det.ts=Math.min(ts,Date.now());layer()}}});
 // desktop browsers only open the calendar from its icon; open it from anywhere on the chip
 document.addEventListener('click',e=>{if(e.target.id==='dpick'&&e.target.showPicker){try{e.target.showPicker()}catch(_){}}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='dnotes')ui.draft.notes=t.value;if(t.id==='lq'){ui.lq=t.value;const pos=t.selectionStart;render(true);const n=$('#lq');if(n){n.focus();n.setSelectionRange(pos,pos)}}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='dnotes')ui.draft.notes=t.value;if(t.id==='wfrom'){ui.wd.from=t.value;for(const b of document.querySelectorAll('.wchips .chip')){const on=b.dataset.v===t.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}if(t.id==='wnote')ui.wd.note=t.value;if(t.id&&t.id.startsWith('su-')&&ui.su){const k=t.id.slice(3);if(ui.su.err){ui.su.err='';const er=$('.su-err');if(er)er.remove()}ui.su[k]=k==='username'?t.value.toLowerCase().replace(/\s/g,''):t.value;if(k==='username'&&t.value!==ui.su[k])t.value=ui.su[k]}if(t.id==='lq'){ui.lq=t.value;const pos=t.selectionStart;render(true);const n=$('#lq');if(n){n.focus();n.setSelectionRange(pos,pos)}}
   if(t.id==='fq'){ui.fq=t.value;fsPaint();clearTimeout(lwSearch.t);lwSearch.t=setTimeout(()=>lwSearch(ui.fq),110)}
   if(t.id==='smtxt')SM.text=t.value;
   if(t.id==='lwq'){ui.lwq=t.value;const m=$('#manual');if(m)m.hidden=!!t.value.trim();lwPaint();clearTimeout(lwSearch.t);lwSearch.t=setTimeout(()=>lwSearch(ui.lwq),110)}
@@ -1133,6 +1270,8 @@ document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventD
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.flow&&ui.flow!=='result'){R=null;closeLayer()}});
 try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 ensureOrder();render();
+if(!S.account&&!/[?&](egtest|nosignup)\b/.test(location.search)){ui.su={step:'welcome',audience:'followers',recs:true};ui.flow='signup';layer()}
+if(/[?&]egdev\b/.test(location.search))window.__d={get S(){return S},get ui(){return ui}};
 setTimeout(()=>{ui.boot=false;if(ui.view==='feed')render(true);setTimeout(lwStart,400);setTimeout(()=>smLoad().catch(()=>{}),1200)},900);
 }
 </script>
