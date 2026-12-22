@@ -1,6 +1,6 @@
 // Winemark: keeps the app, the wine list and the photo reader on the phone so it opens offline.
 // Bump VERSION whenever any file changes, so phones pick up the new copy.
-const VERSION = 'wm-2026-12-22b';
+const VERSION = 'wm-2026-12-22c';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lwin-gz-b64.txt', 'somm.json', 'supabase.js', 'terms.html', 'privacy.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
