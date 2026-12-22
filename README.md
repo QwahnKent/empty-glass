@@ -10,4 +10,7 @@ A wine-ranking app prototype: rank every wine you drink against wines from the s
 - `ocr/`: Tesseract.js 5.1.1 (Apache-2.0), which reads a photo of a wine list on the phone
 - `sw.js`: keeps the app, wine list and photo reader on the phone for offline use. Bump `VERSION` when anything changes.
 
-Tastings are stored on the device only.
+- `supabase.js`: supabase-js 2.121.0 (MIT), used for accounts. Sign-in is an emailed 6-digit code; profiles live in Supabase
+- `terms.html`, `privacy.html`: placeholder legal pages for testing
+
+Tastings are still stored on the device only.
